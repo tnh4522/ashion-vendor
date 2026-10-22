@@ -49,22 +49,38 @@ function MyStore() {
                     return;
                 }
 
-                let addressJSON = JSON.parse(response.data.address);
-                response.data.address = addressJSON.address;
-                response.data.city = addressJSON.city;
-                response.data.state = addressJSON.state;
-                response.data.country = addressJSON.country;
-                response.data.zip_code = addressJSON.zip_code;
+                let addressObj = {};
+                try {
+                    if (typeof response.data.address === 'string') {
+                        addressObj = JSON.parse(response.data.address);
+                    } else if (typeof response.data.address === 'object' && response.data.address !== null) {
+                        addressObj = response.data.address;
+                    }
+                } catch (e) {
+                    addressObj = { address: response.data.address || '' };
+                }
+
+                const resolvedAddress = addressObj.address || response.data.address || "";
+                const resolvedCity = addressObj.city || response.data.city || "";
+                const resolvedState = addressObj.state || response.data.state || "";
+                const resolvedCountry = addressObj.country || response.data.country || "";
+                const resolvedZipCode = addressObj.zip_code || response.data.zip_code || "";
+
+                response.data.address = resolvedAddress;
+                response.data.city = resolvedCity;
+                response.data.state = resolvedState;
+                response.data.country = resolvedCountry;
+                response.data.zip_code = resolvedZipCode;
 
                 setStore(response.data);
                 setFormData({
                     store_name: response.data.store_name || "",
                     store_description: response.data.store_description || "",
-                    address: response.data.address || "",
-                    city: response.data.city || "",
-                    state: response.data.state || "",
-                    country: response.data.country || "",
-                    zip_code: response.data.zip_code || "",
+                    address: resolvedAddress,
+                    city: resolvedCity,
+                    state: resolvedState,
+                    country: resolvedCountry,
+                    zip_code: resolvedZipCode,
                     policies: response.data.policies || "",
                     return_policy: response.data.return_policy || "",
                     shipping_policy: response.data.shipping_policy || "",
@@ -76,7 +92,10 @@ function MyStore() {
                     email: response.data.email || "",
                 });
                 if (response.data.store_logo) {
-                    setStoreLogoPreview(BE_URL + response.data.store_logo);
+                    const logo = response.data.store_logo.startsWith('http')
+                        ? response.data.store_logo
+                        : BE_URL + response.data.store_logo;
+                    setStoreLogoPreview(logo);
                 }
             } catch (error) {
                 console.error("Error fetching store data:", error);

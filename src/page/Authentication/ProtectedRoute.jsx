@@ -1,28 +1,27 @@
 import { useContext } from 'react';
 import { Navigate } from 'react-router-dom';
-import { UserContext } from '../../context/UserContext.jsx';
+import { UserContext, DEFAULT_DEMO_USER } from '../../context/UserContext.jsx';
 import {hasAllPermissions, hasAnyPermission} from "../../constant/permissions.js";
 
 function ProtectedRoute({ children, requiredPermissions, requireAll = false }) {
     const { userData } = useContext(UserContext);
+    const currentUser = userData || DEFAULT_DEMO_USER;
 
-    if (!userData) {
-
-        return <Navigate to="/login" replace />;
+    if (!currentUser) {
+        return children;
     }
 
-    if (requiredPermissions && requiredPermissions.length > 0 && userData.role !== 'ADMIN') {
+    if (requiredPermissions && requiredPermissions.length > 0 && currentUser.role !== 'ADMIN') {
         if (requireAll) {
-            if (!hasAllPermissions(userData.scope, requiredPermissions)) {
+            if (!hasAllPermissions(currentUser.scope || [], requiredPermissions)) {
                 return <Navigate to="/unauthorized" replace />;
             }
         } else {
-            if (!hasAnyPermission(userData.scope, requiredPermissions)) {
+            if (!hasAnyPermission(currentUser.scope || [], requiredPermissions)) {
                 return <Navigate to="/unauthorized" replace />;
             }
         }
     }
-
 
     return children;
 }

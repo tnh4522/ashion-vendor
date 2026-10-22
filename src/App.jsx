@@ -1,4 +1,4 @@
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 import SideBar from "./layout/SideBar.jsx";
 import UserContextProvider from "./context/UserContext.jsx";
 import ProtectedRoute from "./page/Authentication/ProtectedRoute.jsx";
@@ -53,8 +53,7 @@ import Unauthorized from "./page/Unauthorized.jsx";
 function App() {
     const location = useLocation();
 
-    const isAuthRoute = location.pathname.includes('login')
-        || location.pathname.includes('register')
+    const isAuthRoute = location.pathname.includes('register')
         || location.pathname.includes('create-password')
         || location.pathname.includes('verify-email');
 
@@ -65,7 +64,7 @@ function App() {
                     <div className="authentication-wrapper authentication-basic container-p-y">
                         <div className="authentication-inner">
                             <Routes>
-                                <Route path="/login" element={<Login />} />
+                                <Route path="/login" element={<Navigate to="/" replace />} />
                                 <Route path="/register" element={<Register />} />
                                 <Route path="/create-password/:username/:token" element={<CreatePassword />} />
                                 <Route path="/verify-email/:token" element={<VerifyEmail />} />
@@ -80,6 +79,9 @@ function App() {
                         <div className="layout-page">
                             <div className="content-wrapper">
                                 <Routes>
+                                    {/* Auto redirect login to dashboard */}
+                                    <Route path="/login" element={<Navigate to="/" replace />} />
+
                                     {/* Dashboard */}
                                     <Route
                                         path="/"

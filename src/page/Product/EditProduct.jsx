@@ -114,10 +114,14 @@ const EditProduct = () => {
             });
             const productData = response.data;
             const sizes = productData.sizes
-                ? productData.sizes.split(',').map(s => s.trim().toUpperCase())
+                ? (typeof productData.sizes === 'string'
+                    ? productData.sizes.split(',').map(s => s.trim().toUpperCase())
+                    : (Array.isArray(productData.sizes) ? productData.sizes.map(s => String(s).trim().toUpperCase()) : []))
                 : [];
             const colors = productData.colors
-                ? productData.colors.split(',').map(c => c.trim().toUpperCase())
+                ? (typeof productData.colors === 'string'
+                    ? productData.colors.split(',').map(c => c.trim().toUpperCase())
+                    : (Array.isArray(productData.colors) ? productData.colors.map(c => String(c).trim().toUpperCase()) : []))
                 : [];
 
             setOriginalSizes([...sizes]);
@@ -170,15 +174,24 @@ const EditProduct = () => {
 
             const stockVariants = productData.stock_variants || [];
             const variantsArray = stockVariants.map(variant => {
-                const [size, color] = variant.variant_name.split(' - ');
+                let size = variant.size || '';
+                let color = variant.color || '';
+                if (variant.variant_name && typeof variant.variant_name === 'string') {
+                    const parts = variant.variant_name.split(' - ');
+                    size = parts[0] || size;
+                    color = parts[1] || color;
+                }
+                const stockId = variant.stock?.id || (typeof variant.stock === 'number' ? variant.stock : 1);
+                const stockName = variant.stock?.name || (typeof variant.stock === 'string' ? variant.stock : 'Kho Tổng');
+
                 return {
-                    key: variant.id,
-                    variant_id: variant.id,
-                    size: size.trim().toUpperCase(),
-                    color: color.trim().toUpperCase(),
-                    stock_id: variant.stock.id,
-                    stock_name: variant.stock.name,
-                    quantity: variant.quantity,
+                    key: variant.id || variant.variant_id || Math.random(),
+                    variant_id: variant.id || variant.variant_id,
+                    size: (size || 'M').toString().trim().toUpperCase(),
+                    color: (color || 'DEFAULT').toString().trim().toUpperCase(),
+                    stock_id: stockId,
+                    stock_name: stockName,
+                    quantity: variant.quantity || 0,
                     image: variant.image || null,
                     newImageFile: null, // Initialize for potential image updates
                 };

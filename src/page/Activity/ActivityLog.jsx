@@ -3,6 +3,7 @@ import { Button, Input, Select, Table, Space } from 'antd';
 import { ReloadOutlined, SearchOutlined } from '@ant-design/icons';
 import useNotificationContext from '../../hooks/useNotificationContext';
 import { useNavigate } from 'react-router-dom';
+import { INITIAL_ACTIVITIES } from '../../service/mockData.js';
 
 const { Option } = Select;
 
@@ -10,7 +11,14 @@ const ActivityLog = () => {
     const navigate = useNavigate();
     const { openErrorNotification } = useNotificationContext();
 
-    const [logs, setLogs] = useState([]);
+    const [logs, setLogs] = useState(() => {
+        try {
+            const db = JSON.parse(localStorage.getItem('ashion_mock_db_v1'));
+            return db?.activities || INITIAL_ACTIVITIES;
+        } catch {
+            return INITIAL_ACTIVITIES;
+        }
+    });
     const [loading, setLoading] = useState(false);
     const [searchParams, setSearchParams] = useState({
         searchText: '',
@@ -26,26 +34,30 @@ const ActivityLog = () => {
     });
 
     useEffect(() => {
-        setLoading(true);
-        const eventSource = new EventSource(`http://localhost:8000/api/activity/log-stream/`);
+        // Mô phỏng realtime live log stream cho demo mượt mà
+        const simulatedActions = [
+            { user: "le_banhang", action: "CREATE", model: "Order", context: "Khách hàng mua online thanh toán đơn hàng #ASH-2026-00" + Math.floor(Math.random() * 90 + 10) },
+            { user: "pham_thukho", action: "UPDATE", model: "Stock", context: "Kiểm đếm tồn kho định kỳ tại Kho Tổng Miền Nam" },
+            { user: "admin_demo", action: "UPDATE", model: "Product", context: "Đồng bộ giá bán khuyến mãi mùa thời trang" }
+        ];
 
-        eventSource.onmessage = (event) => {
-            const newLog = JSON.parse(event.data);
-            setLogs((prevLogs) => [newLog, ...prevLogs]);
-            setLoading(false);
-        };
+        const timer = setInterval(() => {
+            const sample = simulatedActions[Math.floor(Math.random() * simulatedActions.length)];
+            const newLog = {
+                id: Date.now(),
+                user: sample.user,
+                status: "success",
+                action: sample.action,
+                model: sample.model,
+                context: sample.context,
+                details: { auto_sync: true },
+                timestamp: new Date().toISOString().replace('T', ' ').substring(0, 19)
+            };
+            setLogs((prev) => [newLog, ...prev]);
+        }, 20000);
 
-        eventSource.onerror = (error) => {
-            console.error('SSE connection error:', error);
-            openErrorNotification('Error', 'Failed to connect to the server');
-            eventSource.close();
-            setLoading(false);
-        };
-
-        return () => {
-            eventSource.close();
-        };
-    }, [openErrorNotification]);
+        return () => clearInterval(timer);
+    }, []);
 
     // Optional: Limit the number of logs stored to prevent excessive memory usage
     const MAX_LOGS = 1000; // Adjust as needed
