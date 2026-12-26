@@ -4,6 +4,7 @@ import { ReloadOutlined, SearchOutlined } from '@ant-design/icons';
 import useNotificationContext from '../../hooks/useNotificationContext';
 import { useNavigate } from 'react-router-dom';
 import { INITIAL_ACTIVITIES } from '../../service/mockData.js';
+import { STORAGE_KEY } from '../../service/mockAdapter.js';
 
 const { Option } = Select;
 
@@ -13,7 +14,7 @@ const ActivityLog = () => {
 
     const [logs, setLogs] = useState(() => {
         try {
-            const db = JSON.parse(localStorage.getItem('ashion_mock_db_v1'));
+            const db = JSON.parse(localStorage.getItem(STORAGE_KEY));
             return db?.activities || INITIAL_ACTIVITIES;
         } catch {
             return INITIAL_ACTIVITIES;
@@ -34,11 +35,11 @@ const ActivityLog = () => {
     });
 
     useEffect(() => {
-        // Mô phỏng realtime live log stream cho demo mượt mà
+        // Simulate a live real-time activity log stream for demo purposes
         const simulatedActions = [
-            { user: "le_banhang", action: "CREATE", model: "Order", context: "Khách hàng mua online thanh toán đơn hàng #ASH-2026-00" + Math.floor(Math.random() * 90 + 10) },
-            { user: "pham_thukho", action: "UPDATE", model: "Stock", context: "Kiểm đếm tồn kho định kỳ tại Kho Tổng Miền Nam" },
-            { user: "admin_demo", action: "UPDATE", model: "Product", context: "Đồng bộ giá bán khuyến mãi mùa thời trang" }
+            { user: "david_sales", action: "CREATE", model: "Order", context: "Online customer completed payment for order #ASH-2026-00" + Math.floor(Math.random() * 90 + 10) },
+            { user: "michael_warehouse", action: "UPDATE", model: "Stock", context: "Completed scheduled inventory count at East Coast Main Warehouse" },
+            { user: "admin_demo", action: "UPDATE", model: "Product", context: "Synchronized seasonal fashion promotional pricing" }
         ];
 
         const timer = setInterval(() => {

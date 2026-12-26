@@ -15,7 +15,7 @@ function OrderStatisticsChart() {
                 datasets: [
                     {
                         label: 'Orders',
-                        // Giả sử:
+                        // Sample order counts:
                         // Electronic: 82.5k -> 82500
                         // Fashion: 23.8k -> 23800
                         // Decor: 849k -> 849000
@@ -42,7 +42,7 @@ function OrderStatisticsChart() {
                 maintainAspectRatio: false,
                 plugins: {
                     legend: {
-                        position: 'bottom', // hoặc 'top', 'left', 'right'
+                        position: 'bottom', // or 'top', 'left', 'right'
                     },
                     tooltip: {
                         callbacks: {

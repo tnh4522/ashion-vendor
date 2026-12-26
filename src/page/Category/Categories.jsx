@@ -552,8 +552,8 @@ const Categories = () => {
                         <div>
                             {selectedRowKeys.length > 0 && (
                                 <Space>
-                                    <Button onClick={handleActive}>Active</Button>
-                                    <Button onClick={handleUnactive}>Unactive</Button>
+                                    <Button onClick={handleActive}>Activate</Button>
+                                    <Button onClick={handleUnactive}>Deactivate</Button>
                                     <Button onClick={showDeleteConfirm} >Delete</Button>
                                     <Button onClick={showExportModal} style={{ marginRight: '10px' }}>Export</Button>
                                 </Space>

@@ -35,7 +35,7 @@ const InventoryDetails = ({
 
     /**
      * Columns configuration for the stock detail table.
-     * Đã loại bỏ cột "Variant Image".
+     * Note: "Variant Image" column has been removed.
      */
     const stockDetailColumns = [
         {
@@ -61,7 +61,7 @@ const InventoryDetails = ({
                 />
             ),
         },
-        // Cột "Variant Image" đã bị loại bỏ
+        // "Variant Image" column removed
     ];
 
     return (
@@ -172,7 +172,7 @@ const InventoryDetails = ({
                                     ...stockItem,
                                     parentKey: record.key,
                                     variant_id: foundVariant ? foundVariant.variant_id : null,
-                                    // Loại bỏ thuộc tính image
+                                    // Omit image property
                                 };
                             });
 

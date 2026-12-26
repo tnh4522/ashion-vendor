@@ -5,21 +5,21 @@ const { TextArea } = Input;
 const { Option } = Select;
 
 const SalesDetails = ({ formData, handleInputChange, setFormData, isDisabled }) => {
-    const salePriceRef = useRef(null); // Ref cho trường sale_price
+    const salePriceRef = useRef(null); // Ref for sale_price input
 
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
         if (params.get('recommend') === 'true' && salePriceRef.current) {
-            salePriceRef.current.focus(); // Tập trung vào trường sale_price
-            salePriceRef.current.scrollIntoView({ behavior: 'smooth' }); // Cuộn đến trường
+            salePriceRef.current.focus(); // Focus on sale_price input
+            salePriceRef.current.scrollIntoView({ behavior: 'smooth' }); // Smoothly scroll into view
             message.info('Please consider setting a sale price for this product to boost sales.');
         }
     }, []);
 
-    // Ta custom logic cho sale_price: phải < price
+    // Custom validation for sale_price: must be strictly less than price
     const onSalePriceChange = (e) => {
         const value = e.target.value;
-        // parse price và sale_price
+        // Parse price and sale_price
         const saleVal = parseFloat(value);
         const priceVal = parseFloat(formData.price);
 
@@ -27,19 +27,19 @@ const SalesDetails = ({ formData, handleInputChange, setFormData, isDisabled }) 
             message.error("Sale price must be less than price");
             return;
         }
-        // sale_price hợp lệ, cập nhật
+        // Valid sale_price, apply update
         handleInputChange(e);
     };
 
     const onPriceChange = (e) => {
         handleInputChange(e);
-        // Khi giá thay đổi, kiểm tra sale_price
+        // Re-validate sale_price whenever base price changes
         const newPrice = parseFloat(e.target.value);
         const saleVal = parseFloat(formData.sale_price || 0);
         if (newPrice > 0 && saleVal >= newPrice) {
-            // reset sale_price hoặc báo lỗi
+            // Reset invalid sale_price and notify user
             message.warn("Sale price no longer valid, adjusting sale price.");
-            // reset sale_price về rỗng hoặc giá trị thấp hơn
+            // Clear sale_price
             setFormData(prev => ({ ...prev, sale_price: '' }));
         }
     };
@@ -70,7 +70,7 @@ const SalesDetails = ({ formData, handleInputChange, setFormData, isDisabled }) 
                     onChange={onSalePriceChange}
                     placeholder="Enter sale price"
                     disabled={isDisabled}
-                    ref={salePriceRef} // Gán ref
+                    ref={salePriceRef} // Attach ref
                 />
             </div>
             <div className="mb-3 col-md-6">

@@ -23,12 +23,12 @@ ChartJS.register(
 
 const StatisticTab = () => {
     const salesDataMock = {
-        labels: ["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6"],
+        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
         values: [500, 700, 800, 600, 900, 750]
     };
 
     const marketShareDataMock = {
-        labels: ["Sản phẩm A", "Sản phẩm B", "Sản phẩm C", "Sản phẩm D"],
+        labels: ["Product A", "Product B", "Product C", "Product D"],
         values: [300, 150, 100, 50]
     };
 
@@ -36,7 +36,7 @@ const StatisticTab = () => {
         labels: salesDataMock.labels,
         datasets: [
             {
-                label: 'Doanh số',
+                label: 'Sales',
                 data: salesDataMock.values,
                 backgroundColor: 'rgba(75, 192, 192, 0.6)',
             },
@@ -51,7 +51,7 @@ const StatisticTab = () => {
             },
             title: {
                 display: true,
-                text: 'Doanh số theo tháng',
+                text: 'Monthly Sales',
             },
         },
     };
@@ -60,7 +60,7 @@ const StatisticTab = () => {
         labels: marketShareDataMock.labels,
         datasets: [
             {
-                label: 'Thị phần',
+                label: 'Market Share',
                 data: marketShareDataMock.values,
                 backgroundColor: [
                     'rgba(255, 99, 132, 0.6)',
@@ -81,7 +81,7 @@ const StatisticTab = () => {
             },
             title: {
                 display: true,
-                text: 'Thị phần sản phẩm',
+                text: 'Product Market Share',
             },
         },
     };

@@ -17,7 +17,7 @@ function IncomeExpensesProfitCard() {
                                 <div className="p-4">
                                     <h6>Income Overview</h6>
                                     <p className="text-muted mb-2">
-                                        Nội dung hiển thị cho tab Income (placeholder).
+                                        Track monthly revenue trends and incoming sales performance.
                                     </p>
                                     <div id="incomeChart">
                                         <IncomeChart />
@@ -31,7 +31,7 @@ function IncomeExpensesProfitCard() {
                                 <div className="p-4">
                                     <h6>Expenses Overview</h6>
                                     <p className="text-muted mb-2">
-                                        Nội dung hiển thị cho tab Expenses (placeholder).
+                                        Monitor operating costs, inventory purchases, and logistics expenses.
                                     </p>
                                     <div id="expensesChart">
                                         <ExpensesChart />
@@ -45,7 +45,7 @@ function IncomeExpensesProfitCard() {
                                 <div className="p-4">
                                     <h6>Profit Overview</h6>
                                     <p className="text-muted mb-2">
-                                        Nội dung hiển thị cho tab Profit (placeholder).
+                                        Review net profit margins and overall financial growth.
                                     </p>
                                     <div id="profitChart">
                                         <ProfitChart />

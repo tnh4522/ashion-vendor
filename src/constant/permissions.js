@@ -1,9 +1,9 @@
 // permissions.js
 
 /**
- * Kiểm tra xem user có quyền cụ thể hay không.
- * @param {Array} userScopes - Danh sách các quyền của người dùng.
- * @param {String} requiredScope - Quyền cần kiểm tra.
+ * Checks whether the user has a specific permission scope.
+ * @param {Array} userScopes - List of permission scopes assigned to the user.
+ * @param {String} requiredScope - Permission scope to check.
  * @returns {Boolean}
  */
 export const hasPermission = (userScopes, requiredScope) => {
@@ -11,9 +11,9 @@ export const hasPermission = (userScopes, requiredScope) => {
 };
 
 /**
- * Kiểm tra xem user có ít nhất một trong các quyền được yêu cầu hay không.
- * @param {Array} userScopes - Danh sách các quyền của người dùng.
- * @param {Array} requiredScopes - Danh sách các quyền cần kiểm tra.
+ * Checks whether the user has at least one of the required permission scopes.
+ * @param {Array} userScopes - List of permission scopes assigned to the user.
+ * @param {Array} requiredScopes - Permission scopes to check.
  * @returns {Boolean}
  */
 export const hasAnyPermission = (userScopes, requiredScopes) => {
@@ -21,9 +21,9 @@ export const hasAnyPermission = (userScopes, requiredScopes) => {
 };
 
 /**
- * Kiểm tra xem user có tất cả các quyền được yêu cầu hay không.
- * @param {Array} userScopes - Danh sách các quyền của người dùng.
- * @param {Array} requiredScopes - Danh sách các quyền cần kiểm tra.
+ * Checks whether the user has all of the required permission scopes.
+ * @param {Array} userScopes - List of permission scopes assigned to the user.
+ * @param {Array} requiredScopes - Permission scopes to check.
  * @returns {Boolean}
  */
 export const hasAllPermissions = (userScopes, requiredScopes) => {

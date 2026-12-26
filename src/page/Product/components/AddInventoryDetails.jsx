@@ -14,7 +14,7 @@ const AddInventoryDetails = ({
                                  isDisabled,
                              }) => {
 
-    // Xử lý thay đổi số lượng cho một biến thể cụ thể
+    // Handle quantity updates for a specific variant
     const handleQuantityChange = (value, record) => {
         const updatedVariants = variants.map(variant => {
             if (variant.id === record.id) {
@@ -25,7 +25,7 @@ const AddInventoryDetails = ({
         setVariants(updatedVariants);
     };
 
-    // Xử lý thay đổi hình ảnh của một biến thể
+    // Handle replacing the image for a variant
     const handleReplaceVariantImage = (file, variant) => {
         if (!file) return;
         const updatedImages = { ...variantImages };
@@ -35,30 +35,30 @@ const AddInventoryDetails = ({
             url: URL.createObjectURL(file),
         };
         setVariantImages(updatedImages);
-        message.success(`Hình ảnh cho biến thể ${variant.variant_name} đã được thay thế thành công`);
+        message.success(`Image for variant ${variant.variant_name} replaced successfully`);
     };
 
-    // Xử lý xóa hình ảnh của một biến thể
+    // Handle deleting the image for a variant
     const handleDeleteVariantImage = (variant) => {
         confirm({
-            title: `Bạn có chắc chắn muốn xóa hình ảnh cho biến thể ${variant.variant_name}?`,
-            content: 'Hành động này không thể hoàn tác.',
-            okText: 'Có',
+            title: `Are you sure you want to delete the image for variant ${variant.variant_name}?`,
+            content: 'This action cannot be undone.',
+            okText: 'Yes',
             okType: 'danger',
-            cancelText: 'Không',
+            cancelText: 'No',
             onOk() {
                 const updatedImages = { ...variantImages };
                 delete updatedImages[variant.variant_name];
                 setVariantImages(updatedImages);
-                message.success(`Hình ảnh cho biến thể ${variant.variant_name} đã được xóa thành công`);
+                message.success(`Image for variant ${variant.variant_name} deleted successfully`);
             },
         });
     };
 
-    // Xử lý thêm hình ảnh cho một biến thể (nếu chưa có)
+    // Handle adding an image for a variant (if not set yet)
     const handleAddVariantImage = (file, variant) => {
         if (variantImages[variant.variant_name]) {
-            message.error(`Biến thể ${variant.variant_name} đã có hình ảnh. Vui lòng thay thế hình ảnh hiện tại.`);
+            message.error(`Variant ${variant.variant_name} already has an image. Please replace the existing image.`);
             return;
         }
         const updatedImages = { ...variantImages };
@@ -68,18 +68,18 @@ const AddInventoryDetails = ({
             url: URL.createObjectURL(file),
         };
         setVariantImages(updatedImages);
-        message.success(`Hình ảnh cho biến thể ${variant.variant_name} đã được thêm thành công`);
+        message.success(`Image for variant ${variant.variant_name} added successfully`);
     };
 
     const columns = [
         {
-            title: 'Tên Biến Thể',
+            title: 'Variant Name',
             dataIndex: 'variant_name',
             key: 'variant_name',
             render: text => <Text>{text}</Text>,
         },
         {
-            title: 'Số Lượng',
+            title: 'Quantity',
             dataIndex: 'quantity',
             key: 'quantity',
             render: (text, record) => (
@@ -92,7 +92,7 @@ const AddInventoryDetails = ({
             ),
         },
         {
-            title: 'Hình Ảnh Biến Thể',
+            title: 'Variant Image',
             dataIndex: 'variant_image',
             key: 'variant_image',
             render: (text, record) => {
@@ -108,18 +108,18 @@ const AddInventoryDetails = ({
                             />
                         ) : (
                             <div style={{ width: '50px', height: '50px', background: '#f0f0f0', display: 'flex', justifyContent: 'center', alignItems: 'center', marginRight: '10px' }}>
-                                <Text type="secondary">Chưa có</Text>
+                                <Text type="secondary">None</Text>
                             </div>
                         )}
                         <Upload
                             beforeUpload={(file) => {
                                 handleReplaceVariantImage(file, record);
-                                return false; // Ngăn không upload tự động
+                                return false; // Prevent automatic upload
                             }}
                             showUploadList={false}
                             disabled={isDisabled}
                         >
-                            <Button icon={<UploadOutlined />} size="small">Thay Thế</Button>
+                            <Button icon={<UploadOutlined />} size="small">Replace</Button>
                         </Upload>
                         {image ? (
                             <Button
@@ -139,7 +139,7 @@ const AddInventoryDetails = ({
                                 showUploadList={false}
                                 disabled={isDisabled}
                             >
-                                <Button icon={<UploadOutlined />} size="small">Thêm</Button>
+                                <Button icon={<UploadOutlined />} size="small">Add</Button>
                             </Upload>
                         )}
                     </div>

@@ -39,7 +39,7 @@ function OrderStatistics() {
                             <span>Total Orders</span>
                         </div>
 
-                        {/* Thay thế Placeholder bằng component chart */}
+                        {/* Order statistics doughnut chart */}
                         <div id="orderStatisticsChart">
                             <OrderStatisticsChart />
                         </div>

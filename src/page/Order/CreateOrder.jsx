@@ -9,9 +9,8 @@ import SelectProduct from "./CustomSelect/SelectProduct.jsx";
 import SelectCustomer from "./CustomSelect/SelectCustomer.jsx";
 import {paymentMethods, shippingMethods} from '../../utils/Constant';
 import CreateCustomer from "./CreateCustomer.jsx";
-import {getDistrictInformation, getWardInformation, GTTK_TOKEN, SHOP_ID} from "../../component/Helper.jsx";
+import {getDistrictInformation, getWardInformation} from "../../component/Helper.jsx";
 import provincesData from "../../constant/province.json";
-import axios from "axios";
 import formatCurrency from "../../constant/formatCurrency.js";
 import emailjs from '@emailjs/browser';
 
@@ -65,9 +64,6 @@ const CreateOrder = () => {
     });
 
 
-    const [shippingTotal, setShippingTotal] = useState(0);
-    const [serviceID, setServiceID] = useState(null);
-
     useEffect(() => {
         const haveProduct = orderData.items.some(item => item.product !== '');
 
@@ -75,62 +71,20 @@ const CreateOrder = () => {
         const tax = (subtotal * 0.1);
         const discount = orderData.discount_amount || 0;
 
-        if (orderData.shipping_method !== 'NONE' && shippingAddress.district && haveProduct) {
-            axios.get('https://online-gateway.ghn.vn/shiip/public-api/v2/shipping-order/available-services', {
-                headers: {
-                    'token': GTTK_TOKEN,
-                },
-                params: {
-                    shop_id: SHOP_ID,
-                    from_district: 1530,
-                    to_district: parseInt(shippingAddress.district),
-                },
-            }).then(response => {
-                setServiceID(response.data.data[0].service_id)
-            }).catch(error => {
-                console.error('Error fetching available service:', error);
-            });
-
-            if (serviceID) {
-                axios.post(
-                    'https://online-gateway.ghn.vn/shiip/public-api/v2/shipping-order/fee',
-                    {
-                        "service_id": serviceID,
-                        "insurance_value": subtotal,
-                        "coupon": null,
-                        "from_district_id": 1530,
-                        "to_district_id": parseInt(shippingAddress.district),
-                        "to_ward_code": shippingAddress.ward,
-                        "height": 10,
-                        "length": 15,
-                        "weight": 200,
-                        "width": 15
-                    },
-                    {
-                        headers: {
-                            'token': GTTK_TOKEN,
-                            'shop_id': SHOP_ID
-                        }
-                    }
-                ).then(response => {
-                    setShippingTotal(response.data.data.total)
-                }).catch(error => {
-                    console.error('Error fetching available service:', error);
-                });
-            }
-        } else {
-            setShippingTotal(0);
+        let calculatedShipping = 0;
+        if (orderData.shipping_method !== 'NONE' && haveProduct) {
+            calculatedShipping = orderData.shipping_method === 'EXPRESS' ? 25 : 10;
         }
 
         setOrderData(prev => ({
             ...prev,
             subtotal_price: subtotal,
             tax_amount: tax,
-            shipping_cost: shippingTotal,
-            total_price: subtotal + tax + shippingTotal - discount
+            shipping_cost: calculatedShipping,
+            total_price: subtotal + tax + calculatedShipping - discount
         }));
 
-    }, [orderData.items, selectedCustomer, orderData.shipping_method, shippingAddress.district, orderData.discount_amount, shippingAddress.ward, serviceID, shippingTotal]);
+    }, [orderData.items, selectedCustomer, orderData.shipping_method, shippingAddress.district, orderData.discount_amount, shippingAddress.ward]);
 
     const showCustomerModal = async () => {
         setIsCustomerModalVisible(true);
@@ -575,9 +529,9 @@ const CreateOrder = () => {
                                                 required
                                                 defaultValue="1"
                                             >
-                                                <Option value="1">Giao hàng tiết kiệm</Option>
-                                                <Option value="2">Giao hàng nhanh</Option>
-                                                <Option value="3">Viettel Post</Option>
+                                                <Option value="1">Economy Ground Shipping</Option>
+                                                <Option value="2">Express Courier Delivery</Option>
+                                                <Option value="3">Priority Air Express</Option>
                                             </Select>
                                         </div>) : (
                                         <div className="mb-3 col-md-6"></div>

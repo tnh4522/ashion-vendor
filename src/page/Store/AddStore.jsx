@@ -218,7 +218,7 @@ function AddStore() {
                                             navigator('/stores');
                                         }}
                                     >
-                                        Turn Back
+                                        Back
                                     </button>
                                     <button type="submit" className="btn btn-primary" disabled={loading}>
                                         {loading ? 'Loading...' : 'Create Store'}

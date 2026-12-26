@@ -106,7 +106,7 @@ const Users = () => {
             fetchRoles();
             fetchData();
         }
-    }, [userData.access, JSON.stringify(tableParams)]); // Thêm tableParams vào dependency để theo dõi sự thay đổi
+    }, [userData.access, JSON.stringify(tableParams)]); // Re-fetch whenever tableParams changes
 
     const handleDelete = (id) => {
         confirm({

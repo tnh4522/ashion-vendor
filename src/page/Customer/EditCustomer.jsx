@@ -38,7 +38,7 @@ function EditCustomer() {
         district: "",
         ward: "",
         postal_code: "",
-        country: "Vietnam",
+        country: "United States",
     });
 
     const [provinceName, setProvinceName] = useState("");
@@ -79,7 +79,7 @@ function EditCustomer() {
                         ward: response.data.address.ward || "",           // WardCode
                         city: response.data.address.city || "",
                         postal_code: response.data.address.postal_code || "",
-                        country: response.data.address.country || "Vietnam",
+                        country: response.data.address.country || "United States",
                     });
                 }
             } catch (error) {
@@ -245,7 +245,7 @@ function EditCustomer() {
                             size="large"
                             style={{margin: '1.5rem 1rem'}}
                         >
-                            {/* TAB 1: Thông tin Khách hàng */}
+                            {/* TAB 1: Customer Details */}
                             <Tabs.TabPane tab="Customer Details" key="1">
                                 <div className="card-body">
                                     <form id="formCustomerSettings" method="POST" onSubmit={handleSubmit}>
@@ -307,12 +307,11 @@ function EditCustomer() {
                                 </div>
                             </Tabs.TabPane>
 
-                            {/* TAB 2: Thông tin Địa chỉ */}
+                            {/* TAB 2: Address Information */}
                             <Tabs.TabPane tab="Address Information" key="2">
                                 <div className="card-body">
-                                    {/* Bạn có thể gộp chung form với tab 1,
-                      ở đây ta tách để code rõ ràng.
-                      Khi submit vẫn gọi handleSubmit() */}
+                                    {/* Separated from Tab 1 for clarity;
+                                        submitting still invokes handleSubmit() */}
                                     <div className="row">
                                         {/* Street Address */}
                                         <div className="mb-3 col-md-6">
@@ -388,7 +387,7 @@ function EditCustomer() {
                             </Tabs.TabPane>
                         </Tabs>
 
-                        {/* Footer: nút lưu/cancel */}
+                        {/* Footer: Save and Cancel buttons */}
                         <div className="m-3 text-end">
                             <button
                                 type="reset"

@@ -127,7 +127,7 @@ function AddCustomer() {
                     province: '',
                     city: '',
                     postal_code: '',
-                    country: 'Vietnam',
+                    country: 'United States',
                 });
 
                 navigate('/customers');
@@ -165,7 +165,7 @@ function AddCustomer() {
             province: '',
             city: '',
             postal_code: '',
-            country: 'Vietnam',
+            country: 'United States',
         });
         navigate('/customers');
     };

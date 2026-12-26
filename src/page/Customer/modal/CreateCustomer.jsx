@@ -21,7 +21,7 @@ const CreateCustomer = ({onCustomerAdd, closeModal}) => {
             ward: '',
             district: '',
             province: '',
-            country: 'Vietnam',
+            country: 'United States',
             postal_code: '',
         }
     });
@@ -105,7 +105,7 @@ const CreateCustomer = ({onCustomerAdd, closeModal}) => {
                         ward: '',
                         district: '',
                         province: '',
-                        country: 'Vietnam',
+                        country: 'United States',
                     }
                 });
                 onCustomerAdd(customerResponse.data.customer);

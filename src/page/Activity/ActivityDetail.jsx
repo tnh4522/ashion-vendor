@@ -68,18 +68,18 @@ const ActivityDetail = () => {
                         bordered
                         column={1}
                     >
-                        <Descriptions.Item label="User">{activity.user?.username || 'N/A'}</Descriptions.Item>
+                        <Descriptions.Item label="User">{activity.user?.username || activity.user || 'N/A'}</Descriptions.Item>
                         <Descriptions.Item label="Status">{activity.status || 'N/A'}</Descriptions.Item>
                         <Descriptions.Item label="Action">{activity.action || 'N/A'}</Descriptions.Item>
                         <Descriptions.Item label="Model">{activity.model || 'N/A'}</Descriptions.Item>
                         <Descriptions.Item label="Context">{activity.context || 'N/A'}</Descriptions.Item>
                         <Descriptions.Item label="Data">
                             <pre style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-                                {JSON.stringify(activity.data, null, 2)}
+                                {JSON.stringify(activity.data || activity.details || {}, null, 2)}
                             </pre>
                         </Descriptions.Item>
                         <Descriptions.Item label="Time">
-                            {new Date(activity.created_at).toLocaleString() || 'N/A'}
+                            {activity.created_at ? new Date(activity.created_at).toLocaleString() : (activity.timestamp || 'N/A')}
                         </Descriptions.Item>
                     </Descriptions>
                 </div>

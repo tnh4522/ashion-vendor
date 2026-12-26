@@ -36,7 +36,7 @@ function StockDetail() {
             });
     }, [id]);
 
-    // Cột trong bảng
+    // Table columns configuration
     const columns = [
         {
             title: "Image",
@@ -44,8 +44,8 @@ function StockDetail() {
             key: "product",
             render: (product) => {
                 const imageSrc =
-                    product.images?.[0]?.image || // Nếu product.images[0].image hợp lệ
-                    "https://via.placeholder.com/50"; // Fallback khi không có hình ảnh
+                    product.images?.[0]?.image || // Use product.images[0].image if available
+                    "https://via.placeholder.com/50"; // Fallback when no image is available
             
                 return (
                     <Image

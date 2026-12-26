@@ -163,7 +163,7 @@ function AddBrand() {
                                             navigator('/brands');
                                         }}
                                     >
-                                        Turn Back
+                                        Back
                                     </button>
                                     <button type="submit" className="btn btn-primary" disabled={loading}>
                                         {loading ? 'Loading...' : 'Create Brand'}

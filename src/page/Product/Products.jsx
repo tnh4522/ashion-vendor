@@ -39,32 +39,32 @@ const Products = () => {
     const [categories, setCategories] = useState([]);
     const [data, setData] = useState([]);
     const [loading, setLoading] = useState(false);
-    const [recommendations, setRecommendations] = useState([]); // State cho gợi ý giảm giá
+    const [recommendations, setRecommendations] = useState([]); // State for discount recommendations
 
-    // State cho bộ lọc nâng cao
+    // State for advanced filters
     const [form] = Form.useForm();
     const [tableParams, setTableParams] = useState({
         pagination: {
             current: 1,
-            pageSize: 5, // Giữ nguyên pageSize là 5
+            pageSize: 5, // Keep pageSize set to 5
         },
         sortOrder: null,
         sortField: null,
         searchName: '',
         searchCategories: [],
         filterStatus: '',
-        filterPrice: [0, 1000], // Giữ nguyên filterPrice là [0, 1000]
-        exactMatch: false, // Thêm thuộc tính exactMatch
+        filterPrice: [0, 1000], // Keep filterPrice range [0, 1000]
+        exactMatch: false, // Toggle exact match search
     });
 
     const { userData, logout } = useUserContext();
     const { openSuccessNotification, openErrorNotification } = useNotificationContext();
     const navigate = useNavigate();
 
-    // State để kiểm soát hiển thị Drawer
+    // State to control Filter Drawer visibility
     const [drawerVisible, setDrawerVisible] = useState(false);
 
-    // State để kiểm soát hiển thị Modal Generate Image
+    // State to control Generate Image modal visibility
     const [generateModalVisible, setGenerateModalVisible] = useState(false);
     const [featuredProducts, setFeaturedProducts] = useState([]);
     const [selectedFeaturedProduct, setSelectedFeaturedProduct] = useState(null);
@@ -73,8 +73,8 @@ const Products = () => {
     const fetchData = () => {
         setLoading(true);
         const params = qs.stringify(getProductParams(tableParams), { arrayFormat: 'repeat', skipNulls: true });
-        console.log('Fetching products with params:', params); // Để kiểm tra
-        API.get(`product/list/?${params}`, { // Đảm bảo đường dẫn đúng
+        console.log('Fetching products with params:', params); // Debug params
+        API.get(`product/list/?${params}`, { // Ensure valid endpoint path
             headers: {
                 'Authorization': `Bearer ${userData.access}`,
             },
@@ -114,26 +114,26 @@ const Products = () => {
             });
     };
 
-    // Hàm mới để fetch recommendations
+    // Fetch discount recommendations
     const fetchRecommendations = () => {
-        API.get('product/recommendations/', { // Đường dẫn API gợi ý
+        API.get('product/recommendations/', { // Recommendations API endpoint
             headers: {
                 'Authorization': `Bearer ${userData.access}`,
             },
         })
             .then((response) => {
-                setRecommendations(response.data.results); // Chỉ lấy mảng 'results'
-                console.log('Recommendations:', response.data.results); // In ra mảng 'results'
+                setRecommendations(response.data.results); // Extract 'results' array
+                console.log('Recommendations:', response.data.results); // Log recommendations list
             })
             .catch((error) => {
                 console.error('Error fetching recommendations:', error);
-                // Không cần thông báo lỗi vì gợi ý không phải là chức năng chính
+                // Suppress toast error since recommendations are non-critical
             });
     };
 
-    // Hàm để fetch các sản phẩm được đánh dấu là featured
+    // Fetch products marked as featured
     const fetchFeaturedProducts = () => {
-        API.get('product/list/?is_featured=true', { // Đảm bảo backend hỗ trợ filter is_featured
+        API.get('product/list/?is_featured=true', { // Ensure backend supports is_featured filter
             headers: {
                 'Authorization': `Bearer ${userData.access}`,
             },
@@ -150,7 +150,7 @@ const Products = () => {
     useEffect(() => {
         fetchData();
         fetchCategories();
-        fetchRecommendations(); // Gọi hàm fetchRecommendations khi component mount
+        fetchRecommendations(); // Fetch recommendations on component mount
         fetchFeaturedProducts(); // Fetch featured products
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [JSON.stringify(tableParams)]);
@@ -171,7 +171,7 @@ const Products = () => {
             okType: 'danger',
             cancelText: 'No',
             onOk: () => {
-                API.delete(`product/detail/${id}/`, { // Đảm bảo đường dẫn đúng
+                API.delete(`product/detail/${id}/`, { // Ensure valid endpoint path
                     headers: {
                         'Authorization': `Bearer ${userData.access}`,
                     },
@@ -179,7 +179,7 @@ const Products = () => {
                     .then(() => {
                         openSuccessNotification('Product deleted successfully');
                         fetchData();
-                        fetchRecommendations(); // Cập nhật lại recommendations
+                        fetchRecommendations(); // Refresh recommendations
                     })
                     .catch((error) => {
                         console.error('Error deleting the product:', error);
@@ -341,7 +341,7 @@ const Products = () => {
             queryObj['status'] = params.filterStatus;
         }
 
-        // Điều chỉnh filterPrice để phù hợp với backend
+        // Map filterPrice to backend query parameters
         queryObj['price__gte'] = params.filterPrice[0];
         queryObj['price__lte'] = params.filterPrice[1];
 
@@ -395,15 +395,15 @@ const Products = () => {
         }
 
         confirm({
-            title: 'Bạn có chắc chắn muốn tạo ảnh mới cho sản phẩm này?',
+            title: 'Are you sure you want to generate a new image for this product?',
             icon: <ExclamationCircleOutlined />,
-            content: `Sản phẩm: ${selectedFeaturedProduct.name}`,
+            content: `Product: ${selectedFeaturedProduct.name}`,
             okText: 'Yes',
             okType: 'primary',
             cancelText: 'No',
             onOk() {
                 setGenerating(true);
-                API.post('product/generate-image/', { product_id: selectedFeaturedProduct.id }, { // Đảm bảo đường dẫn đúng
+                API.post('product/generate-image/', { product_id: selectedFeaturedProduct.id }, { // Ensure valid endpoint path
                     headers: {
                         'Authorization': `Bearer ${userData.access}`,
                     },
@@ -415,7 +415,7 @@ const Products = () => {
                         setGenerateModalVisible(false);
                         fetchData();
                         fetchRecommendations();
-                        // Điều hướng tới trang thêm sản phẩm với dữ liệu đã được clone
+                        // Navigate to Add Product page with cloned data
                         navigate('/add-product', { state: { preloadedProduct: newProduct } });
                     })
                     .catch((error) => {
@@ -470,14 +470,14 @@ const Products = () => {
                         <Button
                             type="default"
                             icon={<FilterOutlined />}
-                            onClick={() => setDrawerVisible(true)} // Mở Drawer
+                            onClick={() => setDrawerVisible(true)} // Open Drawer
                         >
                             Filter & Search
                         </Button>
                         <Button
                             type="default"
-                            icon={<PictureOutlined />} // Icon mới
-                            onClick={handleOpenGenerateModal} // Mở Modal Generate Image
+                            icon={<PictureOutlined />}
+                            onClick={handleOpenGenerateModal} // Open Generate Image modal
                         >
                             Generate Image
                         </Button>
@@ -572,7 +572,7 @@ const Products = () => {
                         </Form>
                     </Drawer>
 
-                    {/* Hiển thị bảng sản phẩm */}
+                    {/* Product list table */}
                     <div style={{ marginTop: '20px' }}>
                         <Table
                             columns={columns}
@@ -586,7 +586,7 @@ const Products = () => {
                         />
                     </div>
 
-                    {/* Hiển thị gợi ý giảm giá */}
+                    {/* Discount recommendations */}
                     {recommendations.length > 0 ? (
                         <div style={{ marginTop: 20, padding: 20, background: '#fffbe6', border: '1px solid #ffe58f', borderRadius: '4px' }}>
                             <Title level={5}>Recommendation</Title>

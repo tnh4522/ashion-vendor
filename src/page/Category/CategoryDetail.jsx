@@ -72,13 +72,13 @@ const CategoryDetail = () =>{
                                 } catch (error) {
                                     console.error(`Failed to fetch parent ID for slug: ${productData[key]}`, error);
                                     message.error(`Failed to find parent with slug: ${productData[key]}`);
-                                    return null; // Bỏ qua sản phẩm này
+                                    return null; // Skip this product
                                 }
                             }
     
                             if (key === 'sizes') {
                                 if (!productData[key] || productData[key].length === 0) {
-                                    formDataToSend.append('sizes', 'Normal'); // Gán giá trị mặc định "Normal" nếu không có sizes
+                                    formDataToSend.append('sizes', 'Normal'); // Assign default "Normal" size if omitted
                                 } else {
                                     formDataToSend.append('sizes', productData[key].join(',').toUpperCase());
                                 }
@@ -99,19 +99,19 @@ const CategoryDetail = () =>{
     
                             if (response.status === 201) {
                                 console.log(`Product "${productData.name}" added successfully`);
-                                return response.data; // Trả về dữ liệu sản phẩm đã thêm
+                                return response.data; // Return the newly created product data
                             }
                         } catch (error) {
                             console.error(`There was an error adding the product: "${productData.name}"`, error);
-                            return null; // Bỏ qua sản phẩm này
+                            return null; // Skip this product
                         }
                     });
     
-                    // Gửi các yêu cầu API song song
+                    // Execute API requests in parallel
                     const results = await Promise.all(productRequests);
                     const successfulProducts = results.filter((result) => result !== null);
     
-                    // Hiển thị thông báo tổng kết
+                    // Display summary notifications
                     if (successfulProducts.length > 0) {
                         openSuccessNotification(
                             `${successfulProducts.length} products imported successfully`
@@ -505,8 +505,8 @@ const CategoryDetail = () =>{
                             <div>
                                 {selectedRowKeys.length > 0 && subCategoryCount > 0 && (
                                     <Space>
-                                        <Button onClick={handleActive}>Active</Button>
-                                        <Button onClick={handleUnactive}>Unactive</Button>
+                                        <Button onClick={handleActive}>Activate</Button>
+                                        <Button onClick={handleUnactive}>Deactivate</Button>
                                         <Button onClick={showDeleteConfirm}>Delete</Button>
                                         {/* <Button onClick={handleExport} style={{ marginRight: '10px' }}>Export</Button> */}
                                     </Space>

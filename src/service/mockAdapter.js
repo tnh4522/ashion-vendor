@@ -13,9 +13,9 @@ import {
     INITIAL_ACTIVITIES
 } from './mockData.js';
 
-const STORAGE_KEY = 'ashion_mock_db_v2';
+export const STORAGE_KEY = 'ashion_mock_db_en_v3';
 
-// Lấy hoặc khởi tạo DB trong localStorage
+// Retrieve or initialize the local mock database in localStorage
 function getDB() {
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
@@ -51,7 +51,7 @@ function saveDB(db) {
     }
 }
 
-// Giả lập độ trễ mạng nhỏ để spinner Antd chạy tự nhiên
+// Simulate minimal network latency for natural loading indicator transitions
 const delay = (ms = 120) => new Promise(resolve => setTimeout(resolve, ms));
 
 function parseFormDataOrJSON(data) {
@@ -88,14 +88,14 @@ export async function mockAxiosAdapter(config) {
     const method = (config.method || 'get').toLowerCase();
     let url = config.url || '';
 
-    // Bỏ tiền tố baseURL nếu có
-    url = url.replace(/^https?:\/\/[^\/]+\/api\//, '');
+    // Strip baseURL prefix if present
+    url = url.replace(/^https?:\/\/[^/]+\/api\//, '');
     url = url.replace(/^\/?api\//, '');
     url = url.replace(/^\//, '');
 
-    // Tách path và query string
+    // Separate path and query string
     const [pathPart, queryPart] = url.split('?');
-    const path = pathPart.replace(/\/$/, ''); // bỏ trailing slash
+    const path = pathPart.replace(/\/$/, ''); // remove trailing slash
 
     const queryParams = new URLSearchParams(queryPart || '');
     if (config.params) {
@@ -141,6 +141,8 @@ export async function mockAxiosAdapter(config) {
         const isFeatured = queryParams.get('is_featured');
         const status = queryParams.get('filterStatus') || queryParams.get('status');
         const categoriesFilter = queryParams.getAll('searchCategories') || [];
+        const priceGte = queryParams.get('price__gte');
+        const priceLte = queryParams.get('price__lte');
         const page = parseInt(queryParams.get('page') || '1', 10);
         const pageSize = parseInt(queryParams.get('pageSize') || queryParams.get('page_size') || '10', 10);
 
@@ -156,6 +158,14 @@ export async function mockAxiosAdapter(config) {
         }
         if (categoriesFilter.length > 0) {
             list = list.filter(p => categoriesFilter.includes(String(p.category)));
+        }
+        if (priceGte !== null && priceGte !== '') {
+            const minPrice = parseFloat(priceGte);
+            if (!isNaN(minPrice)) list = list.filter(p => p.price >= minPrice);
+        }
+        if (priceLte !== null && priceLte !== '') {
+            const maxPrice = parseFloat(priceLte);
+            if (!isNaN(maxPrice)) list = list.filter(p => p.price <= maxPrice);
         }
 
         const count = list.length;
@@ -178,7 +188,7 @@ export async function mockAxiosAdapter(config) {
                 current_price: p.price,
                 recommended_discount: "15%",
                 suggested_price: Math.round(p.price * 0.85),
-                reason: "Mặt hàng bán chạy theo mùa, áp dụng ưu đãi để tăng 30% doanh thu",
+                reason: "Seasonal bestseller — applying a promotional discount can boost revenue by up to 30%.",
                 image: p.images?.[0]?.image || ""
             }))
         };
@@ -186,8 +196,8 @@ export async function mockAxiosAdapter(config) {
     else if (path === 'product/create' && method === 'post') {
         const newProduct = {
             id: Date.now(),
-            name: reqData.name || "Sản phẩm mới",
-            slug: reqData.slug || "san-pham-moi",
+            name: reqData.name || "New Product",
+            slug: reqData.slug || "new-product",
             category: parseInt(reqData.category || '1', 10),
             brand: parseInt(reqData.brand || '1', 10),
             brand_name: "Ashion Signature",
@@ -233,11 +243,13 @@ export async function mockAxiosAdapter(config) {
     else if (path === 'product/generate-image' && method === 'post') {
         responseData = {
             image_url: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop&q=80",
-            message: "Hình ảnh thời trang AI đã được tạo thành công!"
+            message: "AI fashion image generated successfully!"
         };
     }
     else if (path === 'search/image-search' && method === 'post') {
         responseData = {
+            category: "Men's Fashion",
+            products: db.products.slice(0, 4),
             results: db.products.slice(0, 4)
         };
     }
@@ -288,8 +300,8 @@ export async function mockAxiosAdapter(config) {
     else if (path === 'categories/create' && method === 'post') {
         const newCat = {
             id: Date.now(),
-            name: reqData.name || "Danh mục mới",
-            slug: reqData.slug || "danh-muc-moi",
+            name: reqData.name || "New Category",
+            slug: reqData.slug || "new-category",
             is_active: reqData.is_active !== undefined ? reqData.is_active : true,
             is_root: !reqData.parent,
             parent: reqData.parent ? parseInt(reqData.parent, 10) : null,
@@ -336,8 +348,8 @@ export async function mockAxiosAdapter(config) {
         const parentId = parseInt(path.split('/')[1], 10);
         const newSub = {
             id: Date.now(),
-            name: reqData.name || "Danh mục con",
-            slug: reqData.slug || "danh-muc-con",
+            name: reqData.name || "New Subcategory",
+            slug: reqData.slug || "new-subcategory",
             is_active: true,
             is_root: false,
             parent: parentId,
@@ -398,27 +410,31 @@ export async function mockAxiosAdapter(config) {
     else if (path === 'customer/create' && method === 'post') {
         const newCust = {
             id: Date.now(),
-            first_name: reqData.first_name || "Khách hàng",
-            last_name: reqData.last_name || "Mới",
+            first_name: reqData.first_name || "New",
+            last_name: reqData.last_name || "Customer",
             email: reqData.email || "customer@example.com",
-            phone_number: reqData.phone_number || "0900000000",
+            phone_number: reqData.phone_number || "+1 (212) 555-0199",
             gender: reqData.gender || "male",
             date_of_birth: reqData.date_of_birth || "1995-01-01",
             address: reqData.address || {
-                province: "79",
-                district: "760",
-                ward: "26734",
-                street: "123 Đường Thời Trang, TP.HCM"
+                province: "101",
+                district: "1011",
+                ward: "NY10001",
+                street_address: "123 Fashion Ave, Midtown",
+                street: "123 Fashion Ave, Midtown, New York, NY 10001",
+                city: "New York",
+                postal_code: "10001",
+                country: "United States"
             },
-            city: reqData.city || "Hồ Chí Minh",
-            country: "Việt Nam",
+            city: reqData.city || "New York",
+            country: "United States",
             total_orders: 0,
             total_spent: 0,
             created_at: new Date().toISOString()
         };
         db.customers.unshift(newCust);
         saveDB(db);
-        responseData = newCust;
+        responseData = { ...newCust, customer: newCust };
         statusCode = 201;
     }
     else if (path.startsWith('customer/detail/')) {
@@ -481,21 +497,21 @@ export async function mockAxiosAdapter(config) {
             id: Date.now(),
             order_number: `ASH-2026-${String(db.orders.length + 1).padStart(3, '0')}`,
             customer: reqData.customer || 1,
-            customer_name: reqData.customer_name || "Nguyễn Văn An",
-            subtotal_price: reqData.subtotal_price || 850000,
-            shipping_cost: reqData.shipping_cost || 30000,
+            customer_name: reqData.customer_name || "Liam Anderson",
+            subtotal_price: reqData.subtotal_price || 85,
+            shipping_cost: reqData.shipping_cost || 10,
             discount_amount: reqData.discount_amount || 0,
-            tax_amount: 0,
-            total_price: reqData.total_price || 880000,
-            shipping_method: reqData.shipping_method || "Standard",
+            tax_amount: reqData.tax_amount || 8.5,
+            total_price: reqData.total_price || 103.5,
+            shipping_method: reqData.shipping_method || "STANDARD",
             payment_method: reqData.payment_method || "COD",
             payment_status: reqData.payment_status || "UNPAID",
             status: reqData.status || "PENDING",
             note: reqData.note || "",
-            shipping_address: reqData.shipping_address || "Địa chỉ giao hàng",
-            billing_address: reqData.billing_address || "Địa chỉ thanh toán",
+            shipping_address: reqData.shipping_address || "350 Fifth Avenue, New York, NY 10001",
+            billing_address: reqData.billing_address || "350 Fifth Avenue, New York, NY 10001",
             items: reqData.items || [
-                { id: 1, product: 1, quantity: 1, price: 650000, size: "M", color: "Trắng" }
+                { id: 1, product: 1, quantity: 1, price: 85, total_price: 85, size: "M", color: "White" }
             ],
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString()
@@ -546,8 +562,7 @@ export async function mockAxiosAdapter(config) {
         };
     }
     else if (path.match(/^stocks\/\d+\/products$/)) {
-        const stockId = parseInt(path.split('/')[1], 10);
-        // Trả về danh sách sản phẩm nằm trong kho này
+        // Return the list of products stored in this warehouse
         const results = db.products.map(p => ({
             id: p.id,
             product: p
@@ -557,9 +572,9 @@ export async function mockAxiosAdapter(config) {
     else if (path === 'stocks/create' && method === 'post') {
         const newStock = {
             id: Date.now(),
-            name: reqData.name || "Kho hàng mới",
+            name: reqData.name || "New Warehouse",
             description: reqData.description || "",
-            location: reqData.location || "TP. Hồ Chí Minh"
+            location: reqData.location || "New York, NY"
         };
         db.stocks.push(newStock);
         saveDB(db);
@@ -609,7 +624,7 @@ export async function mockAxiosAdapter(config) {
     else if (path === 'brand/create' && method === 'post') {
         const newBrand = {
             id: Date.now(),
-            brand_name: reqData.brand_name || "Brand mới",
+            brand_name: reqData.brand_name || "New Brand",
             brand_description: reqData.brand_description || "",
             website: reqData.website || "https://example.com",
             brand_logo: "https://images.unsplash.com/photo-1544441893-675973e31985?w=200&auto=format&fit=crop&q=80"
@@ -656,21 +671,22 @@ export async function mockAxiosAdapter(config) {
     else if (path === 'stores/create' && method === 'post') {
         const newStore = {
             id: Date.now(),
-            store_name: reqData.store_name || "Showroom Ashion Mới",
+            store_name: reqData.store_name || "New Ashion Showroom",
             store_description: reqData.store_description || "",
-            address: reqData.address || "123 Đường Thời Trang",
-            city: reqData.city || "Hồ Chí Minh",
-            state: reqData.state || "Quận 1",
-            country: "Việt Nam",
-            zip_code: "700000",
-            policies: "Chính sách chuẩn Ashion",
-            return_policy: "Đổi trả 14 ngày",
-            shipping_policy: "Giao hỏa tốc",
-            total_sales: "0đ",
+            address: reqData.address || "123 Fashion Avenue",
+            city: reqData.city || "New York",
+            state: reqData.state || "New York",
+            country: "United States",
+            zip_code: "10001",
+            policies: "Standard Ashion Store Policy",
+            return_policy: "14-day hassle-free returns",
+            shipping_policy: "Express nationwide shipping",
+            total_sales: "$0",
             joined_date: new Date().toISOString().split('T')[0],
             is_verified: true,
+            rating: 5.0,
             seller_rating: 5.0,
-            phone_number: reqData.phone_number || "02838000000",
+            phone_number: reqData.phone_number || "+1 (212) 555-0188",
             email: reqData.email || "store@ashion.com",
             store_logo: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=300&auto=format&fit=crop&q=80"
         };
@@ -728,21 +744,22 @@ export async function mockAxiosAdapter(config) {
     else if (path === 'create-user' && method === 'post') {
         const newUser = {
             id: Date.now(),
-            username: reqData.username || "nhanvien_moi",
+            username: reqData.username || "new_staff",
             email: reqData.email || "staff@ashion.com",
-            first_name: reqData.first_name || "Nhân viên",
-            last_name: reqData.last_name || "Mới",
-            phone_number: reqData.phone_number || "0911222333",
+            first_name: reqData.first_name || "New",
+            last_name: reqData.last_name || "Staff",
+            phone_number: reqData.phone_number || "+1 (212) 555-0155",
             role: reqData.role || "STAFF",
+            role_display: reqData.role || "STAFF",
             is_active: true,
             date_of_birth: "1997-01-01",
-            gender: "male",
-            bio: "Nhân viên hệ thống",
+            gender: "MALE",
+            bio: "System staff member",
             profile_picture: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80"
         };
         db.users.push(newUser);
         saveDB(db);
-        responseData = newUser;
+        responseData = { ...newUser, user: newUser };
         statusCode = 201;
     }
     else if (path.startsWith('user/')) {
@@ -802,13 +819,14 @@ export async function mockAxiosAdapter(config) {
             status: reqData.status || "success",
             action: reqData.action || "CREATE",
             model: reqData.model || "General",
-            context: reqData.context || "Hành động hệ thống",
+            context: reqData.context || "System action recorded",
             details: reqData.data || {},
             timestamp: new Date().toISOString().replace('T', ' ').substring(0, 19)
         };
         db.activities.unshift(newLog);
         saveDB(db);
         responseData = newLog;
+        statusCode = 201;
     }
 
     // ==========================================
@@ -825,17 +843,20 @@ export async function mockAxiosAdapter(config) {
     else if (path.startsWith('address/detail/')) {
         responseData = {
             id: 1,
-            street: "123 Đường Thời Trang, Bến Nghé",
-            city: "Hồ Chí Minh",
-            province: "79",
-            district: "760",
-            ward: "26734",
+            street_address: "350 Fifth Avenue, Midtown",
+            street: "350 Fifth Avenue, Midtown, New York, NY 10001",
+            city: "New York",
+            province: "101",
+            district: "1011",
+            ward: "NY10001",
+            postal_code: "10001",
+            country: "United States",
             ...reqData
         };
     }
 
     // ==========================================
-    // FALLBACK CHUNG CHO MỌI ROUTE KHÁC
+    // GENERAL FALLBACK FOR OTHER ROUTES
     // ==========================================
     if (responseData === null) {
         responseData = {

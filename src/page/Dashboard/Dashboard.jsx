@@ -84,7 +84,7 @@ function Dashboard() {
                     </div>
                 </div>
 
-                {/* Các hàng và cột khác */}
+                {/* Additional dashboard analytics rows */}
                 <div className="row">
                     <OrderStatistics />
                     <IncomeExpensesProfitCard />

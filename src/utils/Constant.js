@@ -15,7 +15,7 @@ export const paymentMethods = [
 export const paymentStatus = [
     {value: 'UNPAID', label: 'Unpaid'},
     {value: 'PAID', label: 'Paid'},
-    {value: 'REFUNDED', label: 'Refuned'}
+    {value: 'REFUNDED', label: 'Refunded'}
 ];
 
 export const shippingMethods = [

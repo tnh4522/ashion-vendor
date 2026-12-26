@@ -41,9 +41,9 @@ function UserDetail() {
 
     const [profilePictureFile, setProfilePictureFile] = useState(null);
 
-    // State cho Lịch làm việc
+    // Work schedule state
     const [schedule, setSchedule] = useState([
-        // Dữ liệu mẫu
+        // Sample schedule data
         {
             id: 1,
             day: 'MONDAY',
@@ -99,8 +99,8 @@ function UserDetail() {
                     instagram: response.data.social_links?.instagram || "",
                 });
 
-                // Nếu có API, bạn có thể gọi fetchScheduleData ở đây
-                // Tuy nhiên, vì chưa có API, sử dụng dữ liệu mẫu
+                // Fetch schedule data from API when backend endpoint is available;
+                // currently initialized with sample data above
             } catch (error) {
                 console.error("Error fetching user data:", error);
                 if (error.status === 401) {
@@ -221,7 +221,7 @@ function UserDetail() {
         }
     };
 
-    // Hàm để mở modal thêm/sửa lịch làm việc
+    // Open modal to add or edit a work schedule
     const showModal = (record = null) => {
         setEditingSchedule(record);
         if (record) {
@@ -236,7 +236,7 @@ function UserDetail() {
         setIsModalVisible(true);
     };
 
-    // Hàm để xử lý khi submit form thêm/sửa lịch làm việc
+    // Handle work schedule form submission
     const handleOk = () => {
         form.validateFields()
             .then(values => {
@@ -248,15 +248,15 @@ function UserDetail() {
                 };
 
                 if (editingSchedule) {
-                    // Cập nhật lịch làm việc
+                    // Update existing work schedule
                     setSchedule(prev =>
                         prev.map(item => item.id === editingSchedule.id ? newSchedule : item)
                     );
-                    openSuccessNotification("Cập nhật lịch làm việc thành công!");
+                    openSuccessNotification("Work schedule updated successfully!");
                 } else {
-                    // Thêm mới lịch làm việc
+                    // Add new work schedule
                     setSchedule(prev => [...prev, newSchedule]);
-                    openSuccessNotification("Thêm lịch làm việc thành công!");
+                    openSuccessNotification("Work schedule added successfully!");
                 }
                 setIsModalVisible(false);
                 form.resetFields();
@@ -266,24 +266,24 @@ function UserDetail() {
             });
     };
 
-    // Hàm để xử lý khi hủy modal
+    // Handle modal cancellation
     const handleCancel = () => {
         setIsModalVisible(false);
         form.resetFields();
     };
 
-    // Hàm để xóa lịch làm việc
+    // Delete a work schedule entry
     const handleDeleteSchedule = (id) => {
         Modal.confirm({
-            title: 'Bạn có chắc chắn muốn xóa lịch làm việc này?',
+            title: 'Are you sure you want to delete this work schedule?',
             onOk: () => {
                 setSchedule(prev => prev.filter(item => item.id !== id));
-                openSuccessNotification("Xóa lịch làm việc thành công!");
+                openSuccessNotification("Work schedule deleted successfully!");
             },
         });
     };
 
-    // Cột cho bảng lịch làm việc
+    // Columns for the work schedule table
     const columns = [
         {
             title: 'Day',
@@ -291,13 +291,13 @@ function UserDetail() {
             key: 'day',
             render: (text) => {
                 const days = {
-                    MONDAY: 'Thứ Hai',
-                    TUESDAY: 'Thứ Ba',
-                    WEDNESDAY: 'Thứ Tư',
-                    THURSDAY: 'Thứ Năm',
-                    FRIDAY: 'Thứ Sáu',
-                    SATURDAY: 'Thứ Bảy',
-                    SUNDAY: 'Chủ Nhật',
+                    MONDAY: 'Monday',
+                    TUESDAY: 'Tuesday',
+                    WEDNESDAY: 'Wednesday',
+                    THURSDAY: 'Thursday',
+                    FRIDAY: 'Friday',
+                    SATURDAY: 'Saturday',
+                    SUNDAY: 'Sunday',
                 };
                 return days[text] || text;
             },
@@ -317,8 +317,8 @@ function UserDetail() {
             key: 'action',
             render: (_, record) => (
                 <>
-                    <Button type="link" onClick={() => showModal(record)}>Sửa</Button>
-                    <Button type="link" danger onClick={() => handleDeleteSchedule(record.id)}>Xóa</Button>
+                    <Button type="link" onClick={() => showModal(record)}>Edit</Button>
+                    <Button type="link" danger onClick={() => handleDeleteSchedule(record.id)}>Delete</Button>
                 </>
             ),
         },
@@ -341,7 +341,7 @@ function UserDetail() {
                             style={{ margin: '1.5rem 1rem' }}
                         >
                             <Tabs.TabPane tab="Profile Details" key="1">
-                                {/* Nội dung tab Profile Details */}
+                                {/* Profile Details tab content */}
                                 <div className="card-body">
                                     <form id="formAccountSettings" method="POST" onSubmit={handleSubmit}>
                                         <div className="row">
@@ -409,7 +409,7 @@ function UserDetail() {
                                 </div>
                             </Tabs.TabPane>
                             <Tabs.TabPane tab="Account Information" key="2">
-                                {/* Nội dung tab Account Information */}
+                                {/* Account Information tab content */}
                                 <div className="card-body">
                                     <form id="formAccountSettings" method="POST" onSubmit={handleSubmit}>
                                         <div className="row">
@@ -467,7 +467,7 @@ function UserDetail() {
                                 <Addresses userId={user_id} />
                             </Tabs.TabPane>
                             <Tabs.TabPane tab="Social Links" key="4">
-                                {/* Nội dung tab Social Links */}
+                                {/* Social Links tab content */}
                                 <div className="card-body">
                                     <form id="formAccountSettings" method="POST" onSubmit={handleSubmit}>
                                         <div className="row">
@@ -549,14 +549,14 @@ function UserDetail() {
                                         rowKey="id"
                                         pagination={false}
                                     />
-                                    {/* Modal để thêm/sửa lịch làm việc */}
+                                    {/* Modal to add/edit work schedule */}
                                     <Modal
-                                        title={editingSchedule ? "Sửa Lịch Làm Việc" : "Thêm Lịch Làm Việc"}
+                                        title={editingSchedule ? "Edit Work Schedule" : "Add Work Schedule"}
                                         visible={isModalVisible}
                                         onOk={handleOk}
                                         onCancel={handleCancel}
-                                        okText="Lưu"
-                                        cancelText="Hủy"
+                                        okText="Save"
+                                        cancelText="Cancel"
                                     >
                                         <Form
                                             form={form}
@@ -565,30 +565,30 @@ function UserDetail() {
                                         >
                                             <Form.Item
                                                 name="day"
-                                                label="Ngày"
-                                                rules={[{ required: true, message: 'Vui lòng chọn ngày!' }]}
+                                                label="Day"
+                                                rules={[{ required: true, message: 'Please select a day!' }]}
                                             >
-                                                <Select placeholder="Chọn ngày">
-                                                    <Option value="MONDAY">Thứ Hai</Option>
-                                                    <Option value="TUESDAY">Thứ Ba</Option>
-                                                    <Option value="WEDNESDAY">Thứ Tư</Option>
-                                                    <Option value="THURSDAY">Thứ Năm</Option>
-                                                    <Option value="FRIDAY">Thứ Sáu</Option>
-                                                    <Option value="SATURDAY">Thứ Bảy</Option>
-                                                    <Option value="SUNDAY">Chủ Nhật</Option>
+                                                <Select placeholder="Select a day">
+                                                    <Option value="MONDAY">Monday</Option>
+                                                    <Option value="TUESDAY">Tuesday</Option>
+                                                    <Option value="WEDNESDAY">Wednesday</Option>
+                                                    <Option value="THURSDAY">Thursday</Option>
+                                                    <Option value="FRIDAY">Friday</Option>
+                                                    <Option value="SATURDAY">Saturday</Option>
+                                                    <Option value="SUNDAY">Sunday</Option>
                                                 </Select>
                                             </Form.Item>
                                             <Form.Item
                                                 name="start_time"
-                                                label="Giờ Bắt Đầu"
-                                                rules={[{ required: true, message: 'Vui lòng chọn giờ bắt đầu!' }]}
+                                                label="Start Time"
+                                                rules={[{ required: true, message: 'Please select a start time!' }]}
                                             >
                                                 <TimePicker format="HH:mm" style={{ width: '100%' }} />
                                             </Form.Item>
                                             <Form.Item
                                                 name="end_time"
-                                                label="Giờ Kết Thúc"
-                                                rules={[{ required: true, message: 'Vui lòng chọn giờ kết thúc!' }]}
+                                                label="End Time"
+                                                rules={[{ required: true, message: 'Please select an end time!' }]}
                                             >
                                                 <TimePicker format="HH:mm" style={{ width: '100%' }} />
                                             </Form.Item>

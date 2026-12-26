@@ -22,7 +22,7 @@ const { confirm } = Modal;
 
 const GenerateImage = () => {
     const [featuredProducts, setFeaturedProducts] = useState([]);
-    const [categories, setCategories] = useState([]); // State cho danh sách danh mục
+    const [categories, setCategories] = useState([]); // State for categories list
     const [loading, setLoading] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [generating, setGenerating] = useState(false);
@@ -82,9 +82,9 @@ const GenerateImage = () => {
         }
 
         confirm({
-            title: 'Bạn có chắc chắn muốn tạo ảnh mới cho sản phẩm này?',
+            title: 'Are you sure you want to generate a new image for this product?',
             icon: <ExclamationCircleOutlined />,
-            content: `Sản phẩm: ${selectedProduct.name}`,
+            content: `Product: ${selectedProduct.name}`,
             okText: 'Yes',
             okType: 'primary',
             cancelText: 'No',
@@ -99,7 +99,7 @@ const GenerateImage = () => {
                         setGenerating(false);
                         const newProduct = response.data;
                         openSuccessNotification('Image generated and product cloned successfully.');
-                        // Điều hướng tới trang thêm sản phẩm với dữ liệu đã được clone
+                        // Navigate to Add Product page with cloned data
                         navigate('/add-product', { state: { preloadedProduct: newProduct } });
                     })
                     .catch((error) => {

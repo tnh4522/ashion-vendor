@@ -90,7 +90,7 @@ function Permission(props) {
         e.preventDefault();
 
         const updatedPermissions = permissions.map((perm) => ({
-            id: perm.id, // id của UserPermission
+            id: perm.id, // UserPermission ID
             allowed: perm.allowed,
         }));
 
@@ -144,7 +144,7 @@ function Permission(props) {
                 return;
             }
 
-            // Cập nhật danh sách permissions sau khi thêm mới
+            // Update permissions list after adding a new permission
             setPermissions((prev) => [...prev, response.data]);
             openSuccessNotification("Permission added successfully");
             setOpenModal(false);
@@ -154,7 +154,7 @@ function Permission(props) {
         }
     };
 
-    // Hàm nhóm permissions theo model_name
+    // Group permissions by model_name
     const groupPermissionsByModel = (permissionsList) => {
         return permissionsList.reduce((groups, permission) => {
             const { model_name } = permission.permission;

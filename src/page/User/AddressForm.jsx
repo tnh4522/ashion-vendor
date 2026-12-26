@@ -24,7 +24,7 @@ const AddressForm = ({ onSubmit }) => {
                     form={form}
                     layout="vertical"
                     initialValues={{
-                        country: 'Vietnam',
+                        country: 'United States',
                         default: false,
                     }}
                 >
@@ -94,7 +94,7 @@ const AddressForm = ({ onSubmit }) => {
                                 name="country"
                                 label="Country"
                             >
-                                <Input disabled defaultValue="Vietnam" />
+                                <Input disabled defaultValue="United States" />
                             </Form.Item>
                         </div>
                     </div>

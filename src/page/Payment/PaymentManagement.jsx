@@ -38,19 +38,19 @@ const PaymentManagement = () => {
             method.client_id_test = values.client_id_test;
             method.client_secret_test = values.client_secret_test;
             method.merchant_id_test = values.merchant_id_test;
-            method.cle_api_test = values.cle_api_test;
+            method.api_key_test = values.api_key_test;
         } else if (env === "prod") {
             method.client_id_prod = values.client_id_prod;
             method.client_secret_prod = values.client_secret_prod;
             method.merchant_id_prod = values.merchant_id_prod;
-            method.cle_api_prod = values.cle_api_prod;
+            method.api_key_prod = values.api_key_prod;
         }
 
         method.site_code_viva = values.site_code_viva;
         method.payment_form_color = values.payment_form_color;
 
         setPaymentMethods(updatedMethods);
-        message.success(`Payment Method "${method.name}" updated successfully!`);
+        message.success(`Payment Method "${method.lib}" updated successfully!`);
     };
 
     const {token} = theme.useToken();
@@ -124,7 +124,7 @@ const PaymentManagement = () => {
                             client_id_test: method.client_id_test,
                             client_secret_test: method.client_secret_test,
                             merchant_id_test: method.merchant_id_test,
-                            cle_api_test: method.cle_api_test,
+                            api_key_test: method.api_key_test,
                             site_code_viva: method.site_code_viva,
                             payment_form_color: method.payment_form_color,
                             payment_method: method.payment_method,
@@ -141,7 +141,7 @@ const PaymentManagement = () => {
                                 style={{
                                     width: '100%',
                                 }}
-                                placeholder="select one country"
+                                placeholder="Select payment methods"
                                 defaultValue={payment_service.payment_method}
                                 options={options}
                                 optionRender={(option) => (
@@ -192,17 +192,17 @@ const PaymentManagement = () => {
                         </Form.Item>
 
                         <Form.Item
-                            label="CLE API (Test)"
-                            name="cle_api_test"
+                            label="API Key (Test)"
+                            name="api_key_test"
                             className="mb-3 col-md-6"
                             rules={[
                                 {
                                     required: true,
-                                    message: "Please enter CLE API for Test.",
+                                    message: "Please enter API Key for Test.",
                                 },
                             ]}
                         >
-                            <Input placeholder="Enter CLE API for Test"/>
+                            <Input placeholder="Enter API Key for Test"/>
                         </Form.Item>
 
                         <Form.Item
@@ -237,7 +237,7 @@ const PaymentManagement = () => {
                             client_id_prod: method.client_id_prod,
                             client_secret_prod: method.client_secret_prod,
                             merchant_id_prod: method.merchant_id_prod,
-                            cle_api_prod: method.cle_api_prod,
+                            api_key_prod: method.api_key_prod,
                             site_code_viva: method.site_code_viva,
                             payment_form_color: method.payment_form_color,
                         }}
@@ -253,7 +253,7 @@ const PaymentManagement = () => {
                                 style={{
                                     width: '100%',
                                 }}
-                                placeholder="select one country"
+                                placeholder="Select payment methods"
                                 defaultValue={payment_service.payment_method}
                                 options={options}
                                 optionRender={(option) => (
@@ -304,17 +304,17 @@ const PaymentManagement = () => {
                         </Form.Item>
 
                         <Form.Item
-                            label="CLE API (Production)"
-                            name="cle_api_prod"
+                            label="API Key (Production)"
+                            name="api_key_prod"
                             className="mb-3 col-md-6"
                             rules={[
                                 {
                                     required: true,
-                                    message: "Please enter CLE API for Prod.",
+                                    message: "Please enter API Key for Production.",
                                 },
                             ]}
                         >
-                            <Input placeholder="Enter CLE API for Production"/>
+                            <Input placeholder="Enter API Key for Production"/>
                         </Form.Item>
 
                         <Form.Item

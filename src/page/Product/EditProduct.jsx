@@ -182,7 +182,7 @@ const EditProduct = () => {
                     color = parts[1] || color;
                 }
                 const stockId = variant.stock?.id || (typeof variant.stock === 'number' ? variant.stock : 1);
-                const stockName = variant.stock?.name || (typeof variant.stock === 'string' ? variant.stock : 'Kho Tổng');
+                const stockName = variant.stock?.name || (typeof variant.stock === 'string' ? variant.stock : 'Main Warehouse');
 
                 return {
                     key: variant.id || variant.variant_id || Math.random(),

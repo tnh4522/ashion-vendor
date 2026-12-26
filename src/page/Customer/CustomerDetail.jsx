@@ -174,7 +174,7 @@ function CustomerDetail() {
                                                 {customer.address.postal_code || "N/A"}
                                             </Descriptions.Item>
                                             <Descriptions.Item label="Country">
-                                                {customer.address.country || "Vietnam"}
+                                                {customer.address.country || "United States"}
                                             </Descriptions.Item>
                                         </Descriptions>
                                     ) : (
