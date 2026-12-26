@@ -1,71 +1,114 @@
+<div align="center">
+
 # Ashion Vendor
 
-**Ashion Vendor** is a comprehensive fashion e-commerce admin and vendor management portal built with **React 18**, **Vite**, **Ant Design**, **Bootstrap 5**, and **Chart.js**. It provides end-to-end management for products, categories, multi-warehouse inventory, orders, customers, storefronts, payment gateways, shipping carriers, role-based access control (RBAC), and real-time audit logs.
+**Fashion E-Commerce Admin & Multi-Store Vendor Management Portal**
 
-The application ships with a built-in **Demo Mode** powered by a persistent client-side mock API adapter (`localStorage`), allowing you to explore every module immediately without setting up a backend server.
+[![React](https://img.shields.io/badge/React-18.3-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Ant Design](https://img.shields.io/badge/Ant%20Design-5.20-0170FE?style=flat-square&logo=antdesign&logoColor=white)](https://ant.design/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![Chart.js](https://img.shields.io/badge/Chart.js-4.4-FF6384?style=flat-square&logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](#license)
+
+[Overview](#overview) •
+[Key Features](#key-features) •
+[Architecture](#architecture) •
+[Getting Started](#getting-started) •
+[Demo Mode](#demo-mode--backend-integration) •
+[Deployment](#deployment)
+
+</div>
 
 ---
 
-## Table of Contents
+## Overview
 
-- [Key Features](#key-features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Running Locally](#running-locally)
-- [Available Scripts](#available-scripts)
-- [Demo Mode & Backend Configuration](#demo-mode--backend-configuration)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
-- [License](#license)
+**Ashion Vendor** is a full-featured single-page administration platform built for fashion retailers, multi-branch showrooms, and e-commerce vendors. Designed with **React 18**, **Vite**, **Ant Design**, and **Bootstrap 5** on top of the Sneat admin layout, it unifies catalog operations, multi-warehouse inventory tracking, order fulfillment, CRM analytics, storefront administration, payment/delivery configuration, and granular role-based access control (RBAC) in one workspace.
+
+Out of the box, the application runs in **self-contained Demo Mode** via an Axios mock adapter backed by browser `localStorage`, enabling instant exploration of every CRUD workflow, filter, chart, export, and audit stream with zero backend setup.
 
 ---
 
 ## Key Features
 
-- **Analytics Dashboard**
-  - Interactive revenue, company growth, order category distribution, income/expenses/profit tabs, and recent transaction summaries powered by Chart.js.
-- **Product & Catalog Management**
-  - Multi-step product creation and tabbed product editing with auto-generated URL slugs, SKU tracking, pricing/sale validation, and image galleries.
-  - Size and color variant management across multiple warehouse locations.
-  - Advanced filtering drawer (exact/fuzzy search, multi-category filter, status filter, USD price slider).
-  - Promotional discount recommendations, AI product image generation workflow, and visual image search.
-- **Category Hierarchy & Bulk Import/Export**
-  - Nested parent and subcategory management with batch activation, deactivation, and deletion.
-  - Bulk import from **CSV**, **JSON**, and **Excel (`.xlsx`/`.xls`)** files.
-  - Selective export to **CSV**, **Excel**, **JSON**, and **PDF** (with embedded images).
-- **Order Management & Fulfillment**
-  - Full order lifecycle (`PENDING`, `PROCESSING`, `SHIPPED`, `DELIVERED`, `CANCELED`, `RETURNED`) and payment tracking (`UNPAID`, `PAID`, `REFUNDED`).
-  - Interactive order creation with customer/product lookup modals, variant selection, automatic tax/shipping calculation, and EmailJS confirmation hooks.
-  - Printable order invoices via `react-to-print`.
-- **Inventory & Warehouse Management**
-  - Multi-warehouse stock locations with per-warehouse product tables, variant quantities, and low-stock indicators.
-- **Customer Management**
-  - Customer profiles, cascading Region/District/Ward address selection, individual order history, and customer sales/market-share charts.
-- **Storefront & Brand Administration**
-  - Manage retail showrooms, store policies (warranty, returns, shipping), brand directories, and personalized **My Store** settings.
-- **Delivery & Payment Configuration**
-  - Configure Standard and Express delivery carrier credentials.
-  - Manage default payment methods (COD, Card Payment, QR Code, Bank Transfer, PayPal) and Viva Payments test/production gateway settings.
-- **Users, RBAC & Activity Logs**
-  - Staff user management, weekly work schedules, custom role creation, and granular model/action permission toggles.
-  - Real-time audit log viewer with filtering, search, and detailed event inspection.
+### Analytics & Reporting
+- **Executive Dashboard:** Total Revenue, Company Growth, Profit/Sales/Payments/Transactions KPI cards, Order Statistics doughnut breakdown, Income/Expenses/Profit tabbed analytics, and recent transaction feeds powered by **Chart.js**.
+- **Customer Insights:** Individual customer purchase history, monthly sales bar charts, and product market-share visualizations.
+
+### Catalog & Merchandising
+- **Product Lifecycle:** 4-step product creation wizard and tabbed product editor covering basic metadata, auto-generated URL slugs, SKU/barcode tracking, pricing/sale-price validation, SEO metadata, and up to 5 gallery images.
+- **Variant & Multi-Warehouse Inventory:** Manage size/color combinations grouped across multiple warehouse locations with inline stock adjustments.
+- **Discovery & AI Workflows:** Advanced slide-out filter drawer (exact/fuzzy search, multi-category, status, `$0–$1,000` price slider), automated discount recommendations, visual **Image Search**, and **AI Image Generation** product cloning.
+- **Hierarchical Categories & Data Exchange:** Parent/subcategory tree with batch activation, deactivation, deletion, bulk import (**CSV**, **JSON**, **Excel**), and selective export (**CSV**, **Excel**, **JSON**, **PDF** with embedded imagery).
+
+### Orders, Fulfillment & Store Operations
+- **End-to-End Order Management:** Create orders with interactive customer/product lookup modals, variant selection, automatic tax and shipping calculation, and EmailJS order confirmation hooks.
+- **Fulfillment & Invoicing:** Track order states (`PENDING`, `PROCESSING`, `SHIPPED`, `DELIVERED`, `CANCELED`, `RETURNED`) and payment states (`UNPAID`, `PAID`, `REFUNDED`), and generate print-ready invoices via `react-to-print`.
+- **Warehouses, Showrooms & Brands:** Manage regional stock centers with stock-level alerts, multi-store profiles, **My Store** operational settings (policies, notifications, locale/currency preferences), and brand directories.
+- **Shipping & Payment Gateways:** Configure Standard and Express carrier credentials, default payment methods (COD, Card, QR Code, Bank Transfer, PayPal), and **Viva Payments** test/production environments.
+
+### Security, RBAC & Auditing
+- **Role-Based Access Control:** Dynamic sidebar filtering and route-level protection (`ProtectedRoute`) supporting `any` or `all` permission scope checks across custom and default roles (`ADMIN`, `MANAGER`, `STAFF`, `WAREHOUSE`).
+- **Staff & Schedule Management:** Manage staff accounts, per-user permission overrides, addresses, and weekly work schedules.
+- **Real-Time Activity Logs:** Searchable, filterable audit trail capturing system actions with simulated real-time log updates and JSON payload inspection.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI["React 18 UI Modules (Ant Design, Bootstrap 5, Chart.js)"]
+    Router["React Router v6 (HashRouter + ProtectedRoute)"]
+    Context["Contexts (UserContext & NotificationContext)"]
+    API["Axios Client (src/service/service.jsx)"]
+    Mock["mockAxiosAdapter (Demo Mode - Default)"]
+    LS[("Browser localStorage: ashion_mock_db_en_v3")]
+    Backend["Live REST API (Optional Production Backend)"]
+    Ext["External Services (Viva Payments Proxy & EmailJS)"]
+
+    Router --> UI
+    Context --> Router
+    Context --> UI
+    UI --> API
+    UI -.-> Ext
+    API --> Mock
+    Mock <--> LS
+    API -. "Disable mock adapter" .-> Backend
+```
+
+### Core Routes & Permission Scopes
+
+| Module | Route(s) | Required Scope(s) |
+| --- | --- | --- |
+| **Dashboard** | `/` | `dashboard:read` |
+| **My Store** | `/my-store` | `store:read` |
+| **Activity Logs** | `/activity`, `/activity/:id` | `activity:read` |
+| **Products** | `/products`, `/add-product`, `/edit-product/:id`, `/products/image-search` | `product:read`, `product:create`, `product:update`, `product_image:read` |
+| **Categories** | `/categories`, `/edit-category/:id`, `/categories/:id/products/:name` | `category:read`, `category:update` |
+| **Orders** | `/orders`, `/add-order`, `/order-detail/:id` | `order:read`, `order:create` |
+| **Inventory / Stocks** | `/stocks`, `/add-stock`, `/edit-stock/:id`, `/stock/detail/:id` | `stock:read`, `stock:create`, `stock:update` |
+| **Customers** | `/customers`, `/add-customer`, `/edit-customer/:id`, `/customer/:id` | `customer:read`, `customer:create`, `customer:update` |
+| **Stores & Brands** | `/stores`, `/add-store`, `/store-detail/:id`, `/brands`, `/add-brand`, `/brand-detail/:id` | `store:*`, `brand:*` |
+| **Delivery & Payment** | `/delivery`, `/payment`, `/edit-payment-method` | `delivery:read`, `payment:read`, `payment:update` |
+| **Users & Addresses** | `/users`, `/add-user`, `/user-detail/:id`, `/address`, `/create-address` | `user:read`, `user:create`, `address:read`, `address:create` |
+| **Authorization (RBAC)** | `/roles`, `/role-default`, `/create-role`, `/edit-role/:id`, `/permissions` | `role:*`, `role_permission:assign`, `permissions:read` |
+| **Account** | `/account` | Authenticated session |
 
 ---
 
 ## Tech Stack
 
-| Category | Technologies |
+| Layer | Libraries & Versions |
 | --- | --- |
-| **Core Framework** | React 18, Vite 5, React Router DOM v6 (`HashRouter`) |
-| **UI & Styling** | Ant Design 5, Ant Design Pro Components, Bootstrap 5, Sneat Admin Theme, Boxicons, Font Awesome |
-| **Charts & Visualization** | Chart.js 4, `react-chartjs-2` |
-| **HTTP & Mock API** | Axios, custom `mockAxiosAdapter` with `localStorage` persistence |
-| **Data & Documents** | SheetJS (`xlsx`), PapaParse, jsPDF, `jspdf-autotable`, `react-to-print` |
-| **Utilities & Integrations** | Moment.js, `qs`, `slugify`, `remove-accents`, EmailJS (`@emailjs/browser`) |
-| **Code Quality** | ESLint 9 (`eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`) |
+| **Framework & Build** | React `18.3.1`, Vite `5.4.1`, React Router DOM `6.26.2` |
+| **UI & Design System** | Ant Design `5.20.6`, Ant Design Pro Components `2.7.19`, Bootstrap `5.3.3`, Sneat Admin Theme, Boxicons, Font Awesome |
+| **Data Visualization** | Chart.js `4.4.7`, `react-chartjs-2` `5.2.0` |
+| **Networking & State** | Axios `1.7.7`, React Context API, custom `mockAxiosAdapter` |
+| **Import / Export / Print** | SheetJS (`xlsx` `0.18.5`), PapaParse `5.4.1`, jsPDF `2.5.2`, `jspdf-autotable` `3.8.4`, `react-to-print` `3.0.2` |
+| **Utilities & Messaging** | Moment.js `2.30.1`, `qs` `6.13.0`, `slugify` `1.6.6`, `remove-accents` `0.5.0`, EmailJS `4.4.1` |
+| **Linting** | ESLint `9.9.0`, `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh` |
 
 ---
 
@@ -74,44 +117,44 @@ The application ships with a built-in **Demo Mode** powered by a persistent clie
 ```text
 ashion-vendor/
 ├── public/
-│   ├── admin/                 # Sneat admin template static assets (CSS, JS, fonts, images)
+│   ├── admin/                      # Sneat admin template stylesheets, icons, and scripts
 │   └── vite.svg
 ├── src/
-│   ├── assets/                # Application static assets
-│   ├── component/             # Shared UI components (LogoAdmin, SearchBar, address selectors, Helper)
-│   ├── constant/              # Static configs, currency formatter, permissions, payment & delivery JSON
-│   ├── context/               # React contexts (UserContext, NotificationContext)
-│   ├── hooks/                 # Custom hooks (useUserContext, useNotificationContext)
-│   ├── layout/                # Layout components (SideBar, Footer)
+│   ├── assets/                     # Static images and SVG assets
+│   ├── component/                  # Shared UI components (LogoAdmin, SearchBar, address selectors, Helper)
+│   ├── constant/                   # Currency formatter, permission helpers, region/delivery/payment configs
+│   ├── context/                    # Global contexts (UserContext, NotificationContext)
+│   ├── hooks/                      # Custom context hooks (useUserContext, useNotificationContext)
+│   ├── layout/                     # Application shell (SideBar, Footer)
 │   ├── page/
-│   │   ├── Account/           # User profile and account settings
-│   │   ├── Activity/          # Real-time activity logs and detail view
-│   │   ├── Address/           # Address directory and creation form
-│   │   ├── Authentication/    # Login, Register, VerifyEmail, CreatePassword, ProtectedRoute
-│   │   ├── Authorization/     # Role and permission management (RBAC)
-│   │   ├── Brand/             # Brand listing, creation, and detail pages
-│   │   ├── Category/          # Category hierarchy, detail, import/export modals
-│   │   ├── Customer/          # Customer CRUD, detail view, order history, charts
-│   │   ├── Dashboard/         # Main analytics dashboard and chart widgets
-│   │   ├── Delivery/          # Standard and Express shipping carrier management
-│   │   ├── Order/             # Order management, creation, detail, printable invoice
-│   │   ├── Payment/           # Payment methods and Viva Payments configuration
-│   │   ├── Product/           # Product CRUD, variant inventory, image search & generation
-│   │   ├── Stock/             # Warehouse management and stock detail views
-│   │   ├── Store/             # Multi-store management and My Store configuration
-│   │   ├── User/              # Staff accounts, schedules, addresses, and permissions
-│   │   └── Unauthorized.jsx   # 403 Access Denied page
+│   │   ├── Account/                # Profile, avatar upload, and preferences
+│   │   ├── Activity/               # Live audit log stream and event detail view
+│   │   ├── Address/                # Address management pages
+│   │   ├── Authentication/         # Login, Register, Email Verification, Password Setup, ProtectedRoute
+│   │   ├── Authorization/          # Role, default role, and permission management
+│   │   ├── Brand/                  # Brand directory and detail forms
+│   │   ├── Category/               # Category tree, detail view, CSV/Excel/JSON/PDF import-export
+│   │   ├── Customer/               # Customer CRUD, order history, and analytics charts
+│   │   ├── Dashboard/              # KPI cards and Chart.js analytics widgets
+│   │   ├── Delivery/               # Standard & Express carrier configuration
+│   │   ├── Order/                  # Order listing, creation, detail view, and printable invoice
+│   │   ├── Payment/                # Payment methods and Viva Payments gateway configuration
+│   │   ├── Product/                # Product CRUD, variant stock, AI image generation, image search
+│   │   ├── Stock/                  # Multi-warehouse management and inventory breakdown
+│   │   ├── Store/                  # Retail store management and My Store configuration
+│   │   ├── User/                   # Staff accounts, schedules, addresses, and permissions
+│   │   └── Unauthorized.jsx        # 403 Access Denied screen
 │   ├── service/
-│   │   ├── config.jsx         # Backend/frontend base URLs and default headers
-│   │   ├── mockAdapter.js     # Client-side Axios mock adapter with localStorage persistence
-│   │   ├── mockData.js        # Pre-seeded English fashion dataset for Demo Mode
-│   │   └── service.jsx        # Configured Axios API client instance
-│   ├── utils/                 # Shared constants, slug helpers, and audit event dispatcher
-│   ├── App.jsx                # Root router and layout shell
-│   └── main.jsx               # Application entrypoint
-├── index.html                 # HTML entry document
-├── eslint.config.js           # ESLint flat configuration
-├── vite.config.js             # Vite server and proxy configuration
+│   │   ├── config.jsx              # Environment base URLs and default request headers
+│   │   ├── mockAdapter.js          # Persistent localStorage-backed Axios mock adapter
+│   │   ├── mockData.js             # Pre-seeded English fashion dataset (USD pricing)
+│   │   └── service.jsx             # Configured Axios instance
+│   ├── utils/                      # Shared domain constants, slug utilities, audit event helper
+│   ├── App.jsx                     # Root route definitions and authenticated layout shell
+│   └── main.jsx                    # React application entry point (HashRouter)
+├── index.html                      # Document entry point
+├── eslint.config.js                # ESLint flat config
+├── vite.config.js                  # Vite dev server and API proxy configuration
 └── package.json
 ```
 
@@ -121,102 +164,91 @@ ashion-vendor/
 
 ### Prerequisites
 
-- **Node.js** `>= 18.x`
+- **Node.js** `>= 18.x` (LTS recommended)
 - **npm** `>= 9.x` (or **yarn**)
 
 ### Installation
 
-1. Clone the repository:
+```bash
+# 1. Clone the repository
+git clone https://github.com/tnh4522/ashion-vendor.git
 
-   ```bash
-   git clone https://github.com/tnh4522/ashion-vendor.git
-   ```
+# 2. Navigate to the project directory
+cd ashion-vendor
 
-2. Navigate into the project directory:
-
-   ```bash
-   cd ashion-vendor
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
+# 3. Install dependencies
+npm install
+```
 
 ### Running Locally
-
-Start the Vite development server:
 
 ```bash
 npm run dev
 ```
 
-> **Note on Port Configuration:** `vite.config.js` is configured with `host: true` and `port: 80` (`strictPort: true`). If port `80` is already in use or requires elevated permissions on your machine, you can start Vite on an alternate port:
+> **Port Note:** `vite.config.js` defaults to `host: true` and `port: 80` (`strictPort: true`). If port `80` is occupied or requires administrator privileges on your system, launch Vite on an alternate port:
 >
 > ```bash
 > npx vite --port 5173
 > ```
 
-Then open the local URL printed in your terminal (e.g., `http://localhost/` or `http://localhost:5173/`).
+### Available Scripts
 
----
-
-## Available Scripts
-
-| Command | Description |
+| Script | Description |
 | --- | --- |
 | `npm run dev` | Starts the Vite development server with hot module replacement (HMR). |
-| `npm run build` | Bundles the application for production into the `dist/` directory. |
-| `npm run preview` | Locally previews the production build from `dist/`. |
-| `npm run lint` | Runs ESLint across the codebase to check for code quality and style issues. |
+| `npm run build` | Compiles and bundles the production build into `dist/`. |
+| `npm run preview` | Serves the compiled `dist/` bundle locally for verification. |
+| `npm run lint` | Runs ESLint across all source files to check code quality. |
 
 ---
 
-## Demo Mode & Backend Configuration
+## Demo Mode & Backend Integration
 
-### Built-in Demo Mode (Default)
+### Built-In Demo Mode (Enabled by Default)
 
-Out of the box, Ashion Vendor runs in **Demo Mode**:
+Ashion Vendor starts directly in the authenticated Dashboard with a complete pre-seeded English dataset:
 
-- **Auto-Authenticated Demo Admin:** `UserContext` initializes a default administrator session (`admin_demo` with wildcard `["*"]` permissions), bypassing the login wall so all features can be tested immediately.
-- **Persistent Mock Database:** `src/service/service.jsx` routes Axios requests through `mockAxiosAdapter` (`src/service/mockAdapter.js`), seeded from `src/service/mockData.js` and persisted in browser `localStorage` under the key `ashion_mock_db_en_v3`.
-- **Resetting Demo Data:** To restore the initial seed data, clear `ashion_mock_db_en_v3` (and `data`) in your browser's `localStorage` and reload the page.
+| Entity | Pre-Seeded Demo Data |
+| --- | --- |
+| **Default Session** | `admin_demo` (`ADMIN`, wildcard `["*"]` scopes — login bypassed automatically) |
+| **Catalog** | 12 fashion products (USD pricing), 16 categories (4 root + 12 subcategories), 6 brands |
+| **Operations** | 4 regional warehouses, 3 flagship showrooms, 6 customers, 6 multi-status orders |
+| **Access & Audit** | 4 staff users, 4 RBAC roles, 25 permission scopes, 8 initial audit logs + live simulated stream |
+
+All create, update, and delete actions persist locally in `localStorage` under the key `ashion_mock_db_en_v3`. To reset the demo database to its clean initial state, remove `ashion_mock_db_en_v3` and `data` from `localStorage` in your browser DevTools and reload.
 
 ### Connecting to a Live Backend API
 
-To connect Ashion Vendor to a live REST API backend:
+To disable Demo Mode and connect to a real REST backend:
 
-1. Open `src/service/service.jsx`, set `API_URL` to your backend endpoint, and remove the `adapter: mockAxiosAdapter` property from `axios.create(...)`.
-2. Update `BE_URL` and `FE_URL` in `src/service/config.jsx` as needed.
-3. Configure any required proxy targets (such as `/api-viva-accounts` or `/api-viva-checkout`) in `vite.config.js`.
-4. Restore login route enforcement in `src/App.jsx`, `src/context/UserContext.jsx`, and `src/page/Authentication/ProtectedRoute.jsx`.
+1. **Configure Axios (`src/service/service.jsx`):** Point `API_URL` to your backend server and remove `adapter: mockAxiosAdapter` from `axios.create(...)`.
+2. **Update Service URLs (`src/service/config.jsx`):** Set `BE_URL` and `FE_URL` to match your backend and frontend origins.
+3. **Configure Dev Proxies (`vite.config.js`):** Update proxy targets (`/ngrok`, `/api-viva-accounts`, `/api-viva-checkout`) as required by your backend and payment gateway.
+4. **Re-enable Authentication Enforcement:** Restore the `/login` route element in `src/App.jsx`, remove the auto-seeded `DEFAULT_DEMO_USER` fallback in `src/context/UserContext.jsx`, and enforce unauthenticated redirects in `src/page/Authentication/ProtectedRoute.jsx`.
 
 ---
 
 ## Deployment
 
-1. Build the production bundle:
+Build the static production bundle:
 
-   ```bash
-   npm run build
-   ```
+```bash
+npm run build
+```
 
-2. Deploy the generated `dist/` directory to any static hosting provider (such as **Render**, **Vercel**, **Netlify**, or **Nginx**).
-
-Because the application uses `HashRouter` (`src/main.jsx`), client-side routes work cleanly on static hosts without requiring custom server rewrite rules.
+Deploy the resulting `dist/` directory to any static hosting platform (**Render**, **Vercel**, **Netlify**, **Cloudflare Pages**, or **Nginx**). Because routing uses `HashRouter` (`src/main.jsx`), deep links and page refreshes work out of the box without custom server rewrite rules.
 
 ---
 
 ## Contributing
 
-Contributions are welcome!
+Contributions, bug reports, and feature suggestions are welcome.
 
 1. Fork the repository.
-2. Create a feature branch (`git checkout -b feat/your-feature`).
-3. Commit your changes (`git commit -m "feat: add your feature"`).
-4. Push to the branch (`git push origin feat/your-feature`).
-5. Open a Pull Request describing your changes.
+2. Create a descriptive branch (`git checkout -b feat/your-feature` or `fix/your-bugfix`).
+3. Follow conventional commit messages (e.g., `feat:`, `fix:`, `docs:`, `chore:`).
+4. Ensure `npm run build` completes cleanly before opening a Pull Request.
 
 ---
 
